@@ -100,9 +100,6 @@ defined( 'ABSPATH' ) || exit;
 			$libs_url  = get_stylesheet_directory_uri() . '/src/js/libs/';
 			$lib_order = ['forms', 'nav', 'parallaxe', 'scrollanim', 'wavy', 'linedraw', 'lenis', 'smoothscroll'];
 
-			/* Slick : enregistré ici, chargé uniquement par les blocs qui en ont besoin ($block_script_deps) */
-			wp_register_script('cbo-slick', $libs_url . 'slick.js', array('jquery'), filemtime($libs_path . 'slick.js'), true);
-
 			foreach ($lib_order as $lib) {
 				$lib_file = $libs_path . $lib . '.js';
 				if (file_exists($lib_file)) {
@@ -260,12 +257,8 @@ defined( 'ABSPATH' ) || exit;
 			$js_blocks_path = get_stylesheet_directory() . '/templates/blocks/';
 			$js_blocks_url  = get_stylesheet_directory_uri() . '/templates/blocks/';
 
-			/* Scripts supplémentaires requis par certains blocs (ex : slider Slick) */
-			$block_script_deps = [
-				'testimonialslider' => ['cbo-slick'],
-				'expertise'         => ['cbo-slick'],
-				'ressources'        => ['cbo-slick'],
-			];
+			/* Scripts supplémentaires requis par certains blocs : 'nom-du-bloc' => ['handle-du-script'] */
+			$block_script_deps = [];
 
 			if (!empty($GLOBALS['cbo_used_blocks'])) {
 				foreach ($GLOBALS['cbo_used_blocks'] as $block_name) {

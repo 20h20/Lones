@@ -1,6 +1,6 @@
 (function($) {
 	function galleryParallax() {
-		var pictures = document.querySelectorAll('.cbo-gallery .inner-picture img, .cbo-heroarticle .content-picture img, .cbo-textpicture .textpicture-picture  img, .cbo-herorich .herorich-picture img, .cbo-stackcards .el-picture img, .cbo-adress .picture-frame img, .cbo-blocspicture .el-picture img, .cbo-damier .damier-frame img, .cbo-blocslider .blocslider-picture img');
+		var pictures = document.querySelectorAll('.cbo-gallery .inner-picture img, .cbo-heroarticle .content-picture img, .cbo-textpicture .textpicture-picture  img, .cbo-herorich .herorich-picture img, .cbo-stackcards .el-picture img, .cbo-adress .picture-frame img, .cbo-blocspicture .el-picture img, .cbo-damier .damier-frame img, .cbo-blocslider .blocslider-picture img, .cbo-steps .picture-inner img');
 		if (!pictures.length) return;
 
 		var ticking = false;
@@ -8,7 +8,7 @@
 		function applyParallax() {
 			for (var i = 0; i < pictures.length; i++) {
 				var img = pictures[i];
-				var rect = img.closest('.inner-picture, .content-picture, .textpicture-picture, .herorich-picture, .el-picture, .picture-frame, .damier-frame, .blocslider-picture').getBoundingClientRect();
+				var rect = img.closest('.inner-picture, .content-picture, .textpicture-picture, .herorich-picture, .el-picture, .picture-frame, .damier-frame, .blocslider-picture, .picture-inner').getBoundingClientRect();
 				var center = rect.top + rect.height / 2;
 				var offset = (window.innerHeight / 2 - center) * 0.1;
 				// Décalage limité à la marge laissée par le zoom (×1.15) : le bord de l'image ne doit jamais apparaître

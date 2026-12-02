@@ -14,7 +14,7 @@
 ## Mise en place du Token Git :
 - Dans Personal access tokens > Fine-grained tokens, cliquer sur Generate new token.
 - Remplir les champs :
-    - Token name : Dashboard WP – Speedernet
+    - Token name : Dashboard WP – Lones
     - Resource owner : 20h20
     - Expiration : 1 an, par exemple.
     - Repository access : Only select repositories > 20h20/Lones.

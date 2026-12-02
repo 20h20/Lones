@@ -134,10 +134,9 @@ FORMS & FIELDS
 					width: 1.25rem;
 					min-width: 1.25rem;
 					height: 1.25rem;
-					border-radius: $borderxsmall;
 					background: $colorwhite;
 					margin: 0 0.625rem 0 0.0625rem;
-					box-shadow: 0 0 0 0.0625rem rgba($colorindigo, .45) inset;
+					box-shadow: 0 0 0 0.0625rem rgba($colorblue, .45) inset;
 					cursor: pointer;
 				}
 				&:after {
@@ -196,7 +195,6 @@ FORMS & FIELDS
 			margin: 1.875rem auto 0 auto;
 			padding: 1rem;
 			font-size: 1rem;
-			border-radius: $bordersmall;
 
 			&:before{
 				font-family:"icons";
@@ -208,7 +206,6 @@ FORMS & FIELDS
 				border-left: 0.25rem solid $colorpink;
 				padding: 1.25rem;
 				background: $colorpinklight;
-				border-radius: $bordersmall;
 				display: block;
 				color: $colorpink;
 
@@ -223,7 +220,7 @@ FORMS & FIELDS
 				background: rgba($colorsuccess, .6);
 				border-left: 0.1875rem solid $colorsuccess;
 				display: block;
-				color: $colorbrowndark;
+				color: $colorblue;
 
 				&:before{
 					content:"\f104";

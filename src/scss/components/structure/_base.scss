@@ -1,15 +1,14 @@
 html {
-	--gutter: clamp(16px, 4vw, 40px);
+	--gutter: clamp(1rem, 4vw, 2.5rem);
 	min-height:100%;
 	margin: 0 !important;
 	scroll-behavior: smooth;
-	scroll-padding-top: 160px;
+	scroll-padding-top: 10rem;
 
 	&.html--hidden{
 		overflow: hidden;
 	}
 
-	/* Smooth scroll Lenis */
 	&.lenis, &.lenis body {
 		height: auto;
 	}
@@ -21,12 +20,6 @@ html {
 	}
 }
 
-
-
-
-
-
-
 body{
 	position: relative;
 	color:$colorblue;
@@ -35,7 +28,7 @@ body{
 	font-weight: normal;
 	width: 100%;
 	min-height: 100%;
-	font-size: 18px;
+	font-size: 1.125rem;
 	line-height: 1.55;
 	-webkit-font-smoothing: antialiased;
 	overflow-x: hidden;
@@ -64,7 +57,7 @@ body{
 			background-color:rgba($colorblack, 0.8);
 			opacity: 1;
 			visibility:visible;
-			backdrop-filter: blur(14px);
+			backdrop-filter: blur(0.875rem);
 		}
 	}
 	&:not(.wp-admin){
@@ -80,27 +73,12 @@ body{
 	box-sizing: border-box;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .sr-only {
 	position: absolute;
-	width: 1px;
-	height: 1px;
+	width: 0.0625rem;
+	height: 0.0625rem;
 	padding: 0;
-	margin: -1px;
+	margin: -0.0625rem;
 	overflow: hidden;
 	clip: rect(0,0,0,0);
 	white-space: nowrap;
@@ -110,15 +88,14 @@ body{
 .skip-link {
 	position: absolute;
 	top: -100%;
-	left: 16px;
+	left: 1rem;
 	z-index: 9999;
-	padding: 8px 16px;
-	background: $colorbrown;
+	padding: 0.5rem 1rem;
+	background: $colorblue;
 	color: $colorwhite;
-	font-size: 14px;
+	font-size: 0.875rem;
 	font-weight: 600;
 	text-decoration: none;
-	border-radius: 0 0 $bordermedium $bordermedium;
 	transition: top 0.2s;
 
 	&:focus {
@@ -127,8 +104,8 @@ body{
 }
 
 :focus-visible {
-	outline: 3px solid $colorteal;
-	outline-offset: 3px;
+	outline: 0.1875rem solid $colorblue;
+	outline-offset: 0.1875rem;
 }
 
 figure{
@@ -141,6 +118,6 @@ button{
 }
 
 ::selection{
-	background: $colorlilac;
-	color: $colorindigo;
+	background: $colorpink;
+	color: $colorblue;
 }

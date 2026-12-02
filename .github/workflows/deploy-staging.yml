@@ -1,0 +1,30 @@
+on: 
+  push:
+    branches: 
+      - develop
+name: Deploy theme to Staging
+jobs:
+  FTP-Deploy-Action:
+    name: FTP-Deploy-Action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@master
+      - name: Set up Node.js
+        uses: actions/setup-node@master
+        with:
+          node-version: '12.x'
+      - run: npm install --legacy-peer-deps
+      - run: npm run build
+      - name: RSync-Deploy-Action
+        id: deploy_staging
+        uses: Pendect/action-rsyncer@v1.1.0
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY_STAGING }}
+        with:
+          flags: '-avzr --delete'
+          options: '
+            --exclude ".git" --exclude ".github" --exclude ".gitignore" --exclude ".claude" --exclude ".DS_Store" --exclude "node_modules" --exclude "package.json" --exclude "package-lock.json" --exclude "Gruntfile.js" --exclude "README.md"'
+          src: '.'
+          dest: 'julienbrh@ftp.cluster015.hosting.ovh.net:/home/julienbrh/lones/wp-content/themes/Lones'
+      - name: Display status from deploy
+        run: echo "${{ steps.deploy_staging.outputs.status }}"

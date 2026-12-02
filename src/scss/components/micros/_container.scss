@@ -2,7 +2,7 @@
 CONTAINER MICRO COMPONENT
 ------------------------------- */
 .cbo-overflow-container{
-  margin: 70px auto;
+  margin: 4.375rem auto;
 
   .cbo-container {
     margin-bottom: 0;
@@ -10,9 +10,9 @@ CONTAINER MICRO COMPONENT
   }
 }
 .cbo-container {
-  margin: 70px auto;
-  max-width: 1380px;
-  padding: 0 20px;
+  margin: 4.375rem auto;
+  max-width: 86.25rem;
+  padding: 0 1.25rem;
   position: relative;
   width: 100%;
 
@@ -22,8 +22,8 @@ CONTAINER MICRO COMPONENT
   &.container--padding {
     margin-top: 0;
     margin-bottom: 0;
-    padding-top: 70px;
-    padding-bottom:70px;
+    padding-top: 4.375rem;
+    padding-bottom:4.375rem;
   }
 }
 
@@ -32,8 +32,8 @@ SMALL SCREENS
 ------------------------------- */
 @media (min-width: $screen-sm-min) {
   .cbo-container {
-    padding-left: 40px;
-    padding-right: 40px;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 
@@ -42,16 +42,16 @@ LARGE SCREENS
 ------------------------------- */
 @media (min-width: $screen-lg-min) {
   .cbo-overflow-container{
-    margin: 130px auto;
+    margin: 8.125rem auto;
   }
   .cbo-container {
-    margin: 130px auto;
-    padding-left: 60px;
-    padding-right: 60px;
+    margin: 8.125rem auto;
+    padding-left: 3.75rem;
+    padding-right: 3.75rem;
 
     &.container--padding {
-      padding-top: 130px;
-      padding-bottom: 130px;
+      padding-top: 8.125rem;
+      padding-bottom: 8.125rem;
     }
   }
 }
@@ -59,9 +59,9 @@ LARGE SCREENS
 /* -------------------------------
 LARGE SCREENS
 ------------------------------- */
-@media (min-width: 1500px) {
+@media (min-width: 93.75rem) {
   .cbo-container {
-    padding-left: 100px;
-    padding-right: 100px;
+    padding-left: 6.25rem;
+    padding-right: 6.25rem;
   }
 }

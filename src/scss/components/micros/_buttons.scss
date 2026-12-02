@@ -1,14 +1,6 @@
 /* -------------------------------
 BUTTONS MICRO COMPONENT
-Pilule avec chevron. Variantes : --white, --lilac, --outline (encre), --outline-light (sur fond sombre)
 ------------------------------- */
-$chevron: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 14'%3E%3Cpath d='M1.5 1.2 7 7l-5.5 5.8' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E";
-
-
-
-
-
-
 
 .cbo-link{
 	display: inline-flex;
@@ -40,42 +32,71 @@ input[type="submit"],
 	display: inline-flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 32px;
-	min-height: 60px;
-	padding: 0 26px;
+	gap: 2rem;
+	min-height: 3.75rem;
+	padding: 0 1.625rem;
+	border: 0.0625rem solid transparent;
 	border-radius: 99rem;
 	background: $colorblue;
 	color: $colorwhite;
-	font-size: 16px;
+	font-size: 1rem;
 	line-height: 1;
 	font-weight: 500;
 	cursor: pointer;
 	transition: background .35s $easeout, color .35s $easeout, border-color .35s $easeout;
 
-	&.button--outline{
-		border: 0.0625rem solid $colorblue;
+	&::after{
+		content: "\f101";
+		flex: none;
+		font-family: "icons";
+		font-size: 0.875rem;
+		font-weight: normal;
+		line-height: 1;
+		transition: transform .35s $easeout;
+	}
+	&:hover::after,
+	&:focus-visible::after{
+		transform: translateX(0.25rem);
+	}
+
+	&:hover,
+	&:focus-visible{
+		background: $colorpink;
 		color: $colorblue;
 	}
 
-	&::after{
-		content: '';
-		flex: none;
-		width: 9px;
-		height: 14px;
-		background: currentColor;
-		-webkit-mask: url($chevron) center / contain no-repeat;
-		mask: url($chevron) center / contain no-repeat;
-		transition: transform .35s $easeout;
+	&.button--outline{
+		background: transparent;
+		border-color: $colorblue;
+		color: $colorblue;
+
+		&:hover,
+		&:focus-visible{
+			background: $colorblue;
+			color: $colorwhite;
+		}
 	}
 
 	&.button--white{
 		background: $colorwhite;
 		color: $colorblue;
 
+		&:hover,
+		&:focus-visible{
+			background: $colorpink;
+			color: $colorblue;
+		}
+
 		&.button--outline{
 			background: transparent;
-			border: 0.0625rem solid $colorwhite;
+			border-color: $colorwhite;
 			color: $colorwhite;
+
+			&:hover,
+			&:focus-visible{
+				background: $colorwhite;
+				color: $colorblue;
+			}
 		}
 	}
 
@@ -83,10 +104,22 @@ input[type="submit"],
 		background: $colorpink;
 		color: $colorblue;
 
+		&:hover,
+		&:focus-visible{
+			background: $colorwhite;
+			color: $colorblue;
+		}
+
 		&.button--outline{
 			background: transparent;
-			border: 0.0625rem solid $colorpink;
+			border-color: $colorpink;
 			color: $colorpink;
+
+			&:hover,
+			&:focus-visible{
+				background: $colorpink;
+				color: $colorblue;
+			}
 		}
 	}
 }

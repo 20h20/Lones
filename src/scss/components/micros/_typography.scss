@@ -60,49 +60,49 @@ a{
 }
 
 .cbo-title-1, .cbo-title-1 h1, .cbo-title-1 h2, .cbo-title-1 h3, .cbo-title-1 h4.cbo-title-1 h5, .cbo-title-1 p, .cbo-cms h1{
-	font-size: 40px;
+	font-size: 2.5rem;
 	line-height: 1.2;
 }
 
 .cbo-title-2, .cbo-title-2 h1, .cbo-title-2 h2, .cbo-title-2 h3, .cbo-title-2 h4.cbo-title-2 h5, .cbo-title-2 p, .cbo-cms h2{
-	font-size: 32px;
+	font-size: 2rem;
 	line-height: 1;
 }
 
 .cbo-title-3, .cbo-title-3 h1, .cbo-title-3 h2, .cbo-title-3 h3, .cbo-title-3 h4.cbo-title-3 h5, .cbo-title-3 p, .cbo-cms h3{
 	text-transform: none;
-	font-size: 28px;
+	font-size: 1.75rem;
 	line-height: 1.05;
 }
 
 .cbo-title-4, .cbo-title-4 h1, .cbo-title-4 h2, .cbo-title-4 h3, .cbo-title-4 h4.cbo-title-4 h5, .cbo-title-4 p, .cbo-cms h4{
 	text-transform: none;
-	font-size: 24px;
+	font-size: 1.5rem;
 	line-height: 1.15;
 }
 
 .cbo-chapo{
-	font-size: 20px;
+	font-size: 1.25rem;
 	line-height: 1.5;
 }
 
 .cbo-uptitle{
 	display: table;
-	margin-bottom: 30px;
-	padding-top: 14px;
-	border-top: 1px solid $colorblue;
-	font-size: 14px;
+	margin-bottom: 1.875rem;
+	padding-top: 0.875rem;
+	border-top: 0.0625rem solid $colorblue;
+	font-size: 0.875rem;
 	line-height: 1.2;
 	font-weight: bold;
 	text-transform: uppercase;
 
 	&.uptitle--pink{
 		color: $colorpink;
-		border-top: 1px solid $colorpink;
+		border-top: 0.0625rem solid $colorpink;
 	}
 	&.uptitle--white{
 		color: $colorwhite;
-		border-top: 1px solid $colorwhite;
+		border-top: 0.0625rem solid $colorwhite;
 	}
 }
 
@@ -111,14 +111,14 @@ a{
 		color: $colorpink;
 	}
 	h1,h2,h3,h4,h5{
-		margin: 30px 0 15px 0;
+		margin: 1.875rem 0 0.9375rem 0;
 
 		&:first-child{
 			margin-top: 0;
 		}
 	}
 	p{
-		margin: 14px 0;
+		margin: 0.875rem 0;
 
 		&:last-child{
 			margin-bottom: 0;
@@ -142,38 +142,38 @@ a{
 	ul{
 		li{
 			position:relative;
-			margin: 16px 0;
+			margin: 1rem 0;
 
 			&:before{
 				font-family:"icons";
 				content:"\f101";
 				color: $colorpink;
-				margin-right: 10px;
+				margin-right: 0.625rem;
 			}
 			&:last-child{
 				margin-bottom: 0;
 			}
 			&::marker{
 				color: $colorpink;
-				margin-right: 10px;
+				margin-right: 0.625rem;
 			}
 		}
 	}
 	blockquote{
 		position: relative;
-		margin: 50px 0;
-		padding: 24px;
+		margin: 3.125rem 0;
+		padding: 1.5rem;
 		background: $coloraqua;
-		font-size: 20px;
+		font-size: 1.25rem;
 		line-height: 1.5;
 		font-weight: 600;
 
 		&::before{
 			content: '«';
 			display: block;
-			margin-bottom: 16px;
+			margin-bottom: 1rem;
 			color: $colorpink;
-			font-size: 72px;
+			font-size: 4.5rem;
 			line-height: .6;
 			font-weight: bold;
 		}
@@ -182,7 +182,7 @@ a{
 			margin: 0;
 
 			& + p{
-				margin-top: 16px;
+				margin-top: 1rem;
 			}
 		}
 		strong, b{
@@ -192,17 +192,16 @@ a{
 	}
 	hr{
 		border: 0;
-		border-bottom: 1px solid $colorpink;;
-		margin: 50px 0;
+		border-bottom: 0.0625rem solid $colorpink;;
+		margin: 3.125rem 0;
 	}
 
 	.cbo-button{
-		margin-top: 40px;
+		margin-top: 2.5rem;
 	}
 	img{
 		display: block;
 		margin: 0 auto;
-		border-radius: $bordermedium;
 		overflow: hidden;
 		max-width: 100%;
 		height: auto;
@@ -214,12 +213,12 @@ MEDIUM SCREENS
 ------------------------------- */
 @media (min-width: $screen-md-min) {
 	.cbo-title-1, .cbo-title-1 h1, .cbo-title-1 h2, .cbo-title-1 h3, .cbo-title-1 h4.cbo-title-1 h5, .cbo-title-1 p, .cbo-cms h1{
-		font-size: 60px;
+		font-size: 3.75rem;
 	}
 	.cbo-title-2, .cbo-title-2 h1, .cbo-title-2 h2, .cbo-title-2 h3, .cbo-title-2 h4.cbo-title-2 h5, .cbo-title-2 p, .cbo-cms h2{
-		font-size: 50px;
+		font-size: 3.125rem;
 	}
 	.cbo-chapo{
-		font-size: 22px;
+		font-size: 1.375rem;
 	}
 }
