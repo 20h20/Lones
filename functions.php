@@ -15,18 +15,6 @@ defined( 'ABSPATH' ) || exit;
 	add_action( 'after_setup_theme', 'bones_ahoy' );
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 	/* ************************* */
 	/* ACF - Custom toolbars */
 	/* ************************* */
