@@ -3,7 +3,12 @@ defined( 'ABSPATH' ) || exit;
 
 $uptitle  = get_field('pointlist_uptitle');
 $title    = get_field('pointlist_title');
-$list     = get_field('pointlist_list');
+$text     = get_field('pointlist_text');
+$list     = array_filter( (array) ( get_field('pointlist_list') ?: array() ), function( $item ) { return ! empty( $item['text'] ); } );
+$button   = get_field('pointlist_button');
+$has_answers    = (bool) array_filter( array_column( $list, 'answer' ) );
+$problems_title = trim( (string) get_field('pointlist_problems_title') );
+$answers_title  = $has_answers ? trim( (string) get_field('pointlist_answers_title') ) : '';
 $pictures = array(
 	'top'  => get_field('pointlist_picture_top'),
 	'side' => get_field('pointlist_picture_side'),
@@ -44,16 +49,46 @@ $pictures = array(
 			</div>
 		<?php endif; ?>
 
+		<?php if ( $text ) : ?>
+			<div class="pointlist-text cbo-cms slide-up">
+				<?php echo wp_kses_post( $text ); ?>
+			</div>
+		<?php endif; ?>
+
 		<?php if ( $list ) : ?>
+			<?php if ( $problems_title || $answers_title ) : ?>
+				<div class="pointlist-heads" aria-hidden="true">
+					<p class="heads-el heads--problems cbo-uptitle"><?php echo esc_html( $problems_title ); ?></p>
+					<?php if ( $answers_title ) : ?>
+						<p class="heads-el heads--answers cbo-uptitle uptitle--pink"><?php echo esc_html( $answers_title ); ?></p>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
+
 			<ul class="pointlist-list">
-				<?php foreach ( $list as $item ) :
-					if ( empty( $item['text'] ) ) continue;
-				?>
+				<?php foreach ( $list as $item ) : ?>
 					<li class="list-el slide-up">
-						<i class="icon icon--arrow-next" aria-hidden="true"></i><?php echo esc_html( $item['text'] ); ?>
+						<span class="el-problem">
+							<i class="icon icon--arrow-next" aria-hidden="true"></i><?php echo esc_html( $item['text'] ); ?>
+						</span>
+						<?php if ( ! empty( $item['answer'] ) ) : ?>
+							<span class="el-answer">
+								<?php echo esc_html( $item['answer'] ); ?>
+							</span>
+						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>
 			</ul>
+		<?php endif; ?>
+
+		<?php if ( $button && ! empty( $button['url'] ) ) : ?>
+			<div class="pointlist-button slide-up">
+				<?php get_part( 'button/template', array(
+					'url'    => $button['url'],
+					'label'  => $button['title'],
+					'target' => $button['target'] ?: '_self',
+				) ); ?>
+			</div>
 		<?php endif; ?>
 	</div>
 </section>

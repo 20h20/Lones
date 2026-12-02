@@ -1,6 +1,6 @@
 {
     "key": "group_lns_pointlist",
-    "title": "blocks\/pointlist",
+    "title": "blocks/pointlist",
     "fields": [
         {
             "key": "field_lns_pointlist_uptitle",
@@ -44,6 +44,67 @@
             "delay": 0
         },
         {
+            "key": "field_lns_pointlist_text",
+            "label": "Texte d’introduction",
+            "name": "pointlist_text",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 0,
+            "delay": 0
+        },
+        {
+            "key": "field_lns_pointlist_problems_title",
+            "label": "Titre de la colonne de gauche",
+            "name": "pointlist_problems_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Au-dessus des difficultés (desktop). Laisser vide pour ne rien afficher.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Vos difficultés",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_lns_pointlist_answers_title",
+            "label": "Titre de la colonne de droite",
+            "name": "pointlist_answers_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Au-dessus des réponses (desktop). Laisser vide pour ne rien afficher.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Ce que fait LÔNES",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_lns_pointlist_list",
             "label": "Liste",
             "name": "pointlist_list",
@@ -66,7 +127,7 @@
             "sub_fields": [
                 {
                     "key": "field_lns_pointlist_list_text",
-                    "label": "Texte",
+                    "label": "Difficulté",
                     "name": "text",
                     "aria-label": "",
                     "type": "text",
@@ -74,7 +135,28 @@
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "",
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_lns_pointlist_list"
+                },
+                {
+                    "key": "field_lns_pointlist_list_answer",
+                    "label": "Réponse de LÔNES",
+                    "name": "answer",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Optionnel.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
                         "class": "",
                         "id": ""
                     },
@@ -86,6 +168,22 @@
                     "parent_repeater": "field_lns_pointlist_list"
                 }
             ]
+        },
+        {
+            "key": "field_lns_pointlist_button",
+            "label": "Bouton",
+            "name": "pointlist_button",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Optionnel. Ex. « Parler de ma situation ».",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
         },
         {
             "key": "field_lns_pointlist_picture_top",
@@ -145,7 +243,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf\/pointlist"
+                "value": "acf/pointlist"
             }
         ]
     ],
@@ -161,5 +259,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1795785105
+    "modified": 1796227093
 }
