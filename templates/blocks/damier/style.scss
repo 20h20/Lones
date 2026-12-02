@@ -1,0 +1,122 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+DAMIER COMPONENT
+------------------------------- */
+.cbo-damier {
+	overflow-x: clip;
+	color: $colorblue;
+
+	.damier-picture {
+		position: relative;
+		min-height: 20rem;
+
+		.damier-frame {
+			position: absolute;
+			inset: 0;
+			overflow: hidden;
+		}
+		&:after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: $colorbluemedium;
+			mix-blend-mode: multiply;
+			opacity: .35;
+		}
+
+		.damier-wave {
+			position: absolute;
+			z-index: 1;
+			top: 1.5rem;
+			right: -1rem;
+			width: 5rem;
+			height: 5.875rem;
+			fill: $colorwhite;
+		}
+	}
+
+	.damier-content {
+		padding-top:2.5rem;
+
+		.damier-text {
+			margin-top: 1.25rem;
+		}
+		.damier-buttons {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.875rem;
+			margin-top: 2.5rem;
+		}
+	}
+
+	&.damier--blue {
+		background: $colorblue;
+		color: $colorwhite;
+
+		.damier-content{
+			padding-bottom: 4.375rem;
+
+			.damier-uptitle {
+				color: $colorpink;
+				border-top: 0.125rem solid $colorpink;
+			}
+			.damier-title {
+				color: $colorpink;
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-damier {
+		display: flex;
+
+		.damier-picture {
+			width: 50vw;
+
+			.damier-wave {
+				top: 7.75rem;
+				right: -0.625rem;
+				width: 7.5rem;
+				height: 8.75rem;
+			}
+		}
+		.damier-content {
+			padding: 5rem 2.5rem 5rem 5rem;
+			width: 50vw;
+
+			> * {
+				max-width: 29.375rem;
+			}
+		}
+
+		&.picture--right {
+			.damier-picture {
+				order: 2;
+			}
+			.damier-wave {
+				right: auto;
+				left: -0.625rem;
+				transform: scaleX(-1);
+			}
+			.damier-content {
+				padding: 5rem 5rem 5rem 2.5rem;
+			}
+		}
+	}
+}
+
+/* -------------------------------
+LARGE SCREEN
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+	.cbo-damier {
+		.damier-content {
+			padding: 8.125rem 6.25rem;
+		}
+	}
+}

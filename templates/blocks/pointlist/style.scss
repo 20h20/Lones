@@ -1,0 +1,83 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+POINT LIST COMPONENT
+------------------------------- */
+.cbo-pointlist {
+	.pointlist-list {
+		margin-top: 2.5rem;
+		border-bottom: 0.0625rem solid rgba($colorblue, .55);
+
+		.list-el {
+			padding: 1rem 0;
+			display: flex;
+			align-items: center;
+
+			& + .list-el {
+				border-top: 0.0625rem solid rgba($colorblue, .55);
+			}
+			i{
+				margin-right: 1.25rem;
+				opacity: .6;
+				font-size: 0.625rem;
+			}
+		}
+	}
+	.pointlist-picture {
+		display: none;
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-pointlist {
+		position: relative;
+		z-index: 3;
+
+		.pointlist-inner {
+			max-width: 48rem;
+		}
+
+		.pointlist-picture {
+			position: absolute;
+			display: block;
+			pointer-events: none;
+
+			&.picture--top {
+				top: -11.5rem;
+				left: -9.875rem;
+				width: 22.625rem;
+				height: 13.5rem;
+				clip-path: polygon(50% 0, 100% 49.6%, 81.95% 100%, 50% 68%, 18.05% 100%, 0 49.6%);
+			}
+			&.picture--side {
+				width:16.75rem;
+				height: 18.75rem;
+				clip-path: polygon(88.4% 0, 100% 7.3%, 100% 70.7%, 88.4% 63.3%, 31.4% 100%, 0 55.6%);
+				top: 30rem;
+				right: 0;
+			}
+		}
+	}
+}
+
+/* -------------------------------
+LARGE SCREEN
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+	.cbo-pointlist {
+		.pointlist-picture {
+			&.picture--top {
+				top: -14.375rem;
+				width: 29.375rem;
+				height: 17.75rem;
+			}
+			&.picture--side {
+				width: 29.375rem;
+				height: 28.25rem;
+			}
+		}
+	}
+}

@@ -1,0 +1,203 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+BLOCS PICTURE COMPONENT
+------------------------------- */
+.cbo-blocspicture {
+	position: relative;
+	overflow: hidden;
+	background: $colorblue;
+	color: $colorwhite;
+
+	.blocspicture-wave {
+		display: none;
+	}
+
+	.blocspicture-inner {
+		position: relative;
+		z-index: 1;
+	}
+	.blocspicture-head{
+		max-width: 46.875rem;
+
+		.blocspicture-text {
+			margin: 1.875rem 0 0;
+		}
+	}
+	.blocspicture-list {
+		margin-top: 2.5rem;
+
+		.list-el {
+			margin: 1.25rem 0;
+			width: 100%;
+
+			.el-inner{
+				display: flex;
+				flex-direction: column;
+				background: $colorbluemedium;
+
+				.el-picture {
+					position: relative;
+					padding-bottom: 54%;
+					overflow: hidden;
+
+					img {
+						filter: grayscale(.25) contrast(1.05);
+						transition: scale 1.2s $easeout;
+					}
+					&:after {
+						content: '';
+						position: absolute;
+						inset: 0;
+						background: $colorbluemedium;
+						mix-blend-mode: multiply;
+						opacity: .45;
+					}
+				}
+
+				.el-content {
+					display: flex;
+					flex: 1;
+					flex-direction: column;
+					padding: 1.625rem 2rem;
+
+					.el-number {
+						color: $colorpink;
+						font-weight: 300;
+						font-size: 1.875rem;
+						line-height: 1;
+					}
+					.el-title {
+						margin: 0.625rem 0 0;
+						font-weight: bold;
+						text-transform:none;
+					}
+					.el-text {
+						margin: 2.125rem 0 0;
+					}
+					.el-link {
+						align-self: flex-end;
+						margin-top: 2.25rem;
+
+						&:after{
+							color: $colorpink;
+						}
+					}
+				}
+				&:hover {
+					.el-picture {
+						img{
+							scale: 1.04;
+						}
+					}
+				}
+
+				&.inner--link {
+					position: relative;
+					transition: transform .5s $easeout, box-shadow .5s $easeout, background-color .4s $easeout;
+
+					.el-link {
+						position: static;
+
+						&:before {
+							content: '';
+							position: absolute;
+							z-index: 2;
+							inset: 0;
+						}
+						&:focus-visible {
+							outline: none;
+						}
+					}
+					.el-title {
+						transition: color .3s $easeout;
+					}
+
+					&:hover,
+					&:focus-within {
+						transform: translateY(-0.375rem);
+						background-color: lighten($colorbluemedium, 4%);
+						box-shadow: 0 1.125rem 2.5rem rgba($colorbluedark, .45);
+
+						.el-picture img {
+							scale: 1.04;
+						}
+						.el-title {
+							color: $colorpink;
+						}
+						.el-link:after {
+							transform: translateX(0.25rem);
+						}
+					}
+					&:has(.el-link:focus-visible) {
+						outline: 0.125rem solid $colorpink;
+						outline-offset: 0.25rem;
+					}
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+	.cbo-blocspicture{
+		.blocspicture-list {
+			display: flex;
+			flex-wrap: wrap;
+			margin: 1.875rem -0.625rem -0.625rem -0.625rem;
+
+			.list-el {
+				width: 50%;
+				margin: 0.625rem 0;
+
+				.el-inner{
+					height: 100%;
+					margin: 0 0.625rem;
+
+					.el-content{
+						display: flex;
+						flex-direction: column;
+						justify-content: space-between;
+					}
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-blocspicture{
+		.blocspicture-list {
+			margin-top: 2.8125rem;
+
+			.list-el {
+				width: 33.33333%;
+				margin: 0.9375rem 0;
+
+				.el-inner{
+					margin: 0 0.9375rem;
+				}
+			}
+		}
+
+		.blocspicture-wave {
+			display: block;
+			position: absolute;
+			top: 3.75rem;
+			left: 0;
+			width: 100%;
+			height: auto;
+			pointer-events: none;
+
+			path {
+				fill: $colorbluedark;
+			}
+		}
+	}
+}

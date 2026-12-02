@@ -1,0 +1,75 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+TESTIMONIAL COMPONENT
+------------------------------- */
+.cbo-testimonial {
+	position: relative;
+	overflow: hidden;
+	background: $colorpink;
+	text-align: center;
+
+	.testimonial-mark {
+		display: block;
+		font-size: 4.375rem;
+		line-height: .6;
+		font-weight: 800;
+	}
+	.testimonial-quote {
+		max-width: 51.25rem;
+		margin: 2.5rem auto 0;
+		font-size: 1.625rem;
+		line-height: 1.45;
+	}
+	.testimonial-author {
+		margin-top: 2.25rem;
+		font-size: 0.875rem;
+		font-weight: 700;
+		letter-spacing: 0.26em;
+		text-transform: uppercase;
+	}
+	.mark--close {
+		margin-top: 2.5rem;
+	}
+	.testimonial-wave {
+		position: absolute;
+		width: 6rem;
+		height: 7rem;
+		pointer-events: none;
+
+		&.wave--left {
+			top: 2.5rem;
+			left: -1.5rem;
+			fill: $colorblue;
+		}
+		&.wave--right {
+			right: -1.5rem;
+			bottom: 2.5rem;
+			fill: $colorwhite;
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-testimonial {
+		.testimonial-quote {
+			font-size: 2.125rem;
+		}
+		.testimonial-wave {
+			width: 7.5rem;
+			height: 8.75rem;
+
+			&.wave--left {
+				top: 5.75rem;
+				left: -1.5rem;
+			}
+			&.wave--right {
+				right: -1.5rem;
+				bottom: 3rem;
+			}
+		}
+	}
+}

@@ -1,0 +1,154 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+BLOCS COMPONENT
+------------------------------- */
+.cbo-blocs {
+	background: $colorblue;
+	color: $colorwhite;
+	position: relative;
+	overflow: hidden;
+
+	.blocs-wave {
+		display: none;
+	}
+
+	.blocs-inner {
+		position: relative;
+		z-index: 1;
+	}
+
+	.blocs-head{
+		max-width: 41.875rem;
+
+		.blocs-title {
+			color: $colorpink;
+		}
+		.blocs-text {
+			margin: 2.5rem 0 0;
+		}
+	}
+
+	.blocs-list {
+		margin-top: 3.75rem;
+
+		.list-el {
+			margin: 1.25rem 0;
+			width: 100%;
+
+			.el-inner{
+				padding: 2.125rem 1.25rem;
+				background: $colorbluemedium;
+
+				.el-number {
+					color: $colorpink;
+					font-size: 1.875rem;
+					line-height: 1;
+					font-weight: 300;
+				}
+				.el-icon {
+					img {
+						display: block;
+						width: 2rem;
+						height: 2rem;
+					}
+				}
+				.el-title {
+					margin: 2.125rem 0 0;
+					font-weight: bold;
+				}
+				.el-subtitle{
+					color: $colorpink;
+					margin: 0.875rem 0 1.125rem 0;
+					font-weight: bold;
+					display: block;
+					line-height: 1.2;
+				}
+				.el-content {
+					margin-top: 1.5rem;
+					color: $colorpinklight;
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+	.cbo-blocs{
+		.blocs-list {
+			display: flex;
+			flex-wrap: wrap;
+			margin: 3.125rem -0.625rem -0.625rem -0.625rem;
+
+			.list-el {
+				width: 50%;
+				margin: 0.625rem 0;
+
+				.el-inner{
+					height: 100%;
+					margin: 0 0.625rem;
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-blocs {
+		.blocs-wave {
+			display: block;
+			position: absolute;
+			top: 3.75rem;
+			left: 0;
+			width: 100%;
+			height: auto;
+			aspect-ratio: 120 / 136;
+			pointer-events: none;
+			fill: $colorbluedark;
+
+			.slide-up {
+				transform: translateY(6%);
+			}
+			.anim-scroll {
+				transform: none;
+			}
+		}
+
+		.blocs-list {
+			.list-el {
+				width: 33.33333%;
+				margin: 0.9375rem 0;
+			}
+		}
+	}
+}
+
+/* -------------------------------
+LARGE SCREEN
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+	.cbo-blocs {
+		.blocs-list {
+			.list-el {
+				width: 25%;
+
+				.el-inner{
+					padding: 2.125rem 1.875rem;
+
+					.el-icon {
+						img {
+							width: 2.75rem;
+							height: 2.75rem;
+						}
+					}
+				}
+			}
+		}
+	}
+}

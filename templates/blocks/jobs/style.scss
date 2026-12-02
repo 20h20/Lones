@@ -1,0 +1,137 @@
+@import "../../../src/scss/partials/variables";
+/* -------------------------------
+JOBS COMPONENT
+------------------------------- */
+.cbo-jobs {
+	background: $colorbluelight;
+
+	.jobs-filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 2.5rem;
+
+		.filters-el {
+			min-height: 2.5rem;
+			padding: 0 1.25rem;
+			border-radius: 99rem;
+			background: $colorwhite;
+			color: $colorblue;
+			cursor: pointer;
+			transition: background .3s $easeout, color .3s $easeout;
+
+			&:hover {
+				background: $colorpink;
+			}
+			&[aria-pressed="true"] {
+				background: $colorblue;
+				color: $colorwhite;
+			}
+		}
+	}
+
+	.jobs-list {
+		margin-top: 4.375rem;
+		border-bottom: 0.0625rem solid rgba($colorblue, .35);
+
+		.list-el {
+			border-top: 0.0625rem solid rgba($colorblue, .35);
+
+			&[hidden] {
+				display: none;
+			}
+			.el-inner {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.75rem 1.5rem;
+				align-items: center;
+				padding: 1.875rem 0;
+				transition: padding .45s $easeout;
+
+				.el-team {
+					flex: 0 0 100%;
+					font-size: 0.75rem;
+					font-weight: 700;
+					text-transform: uppercase;
+				}
+				.el-content {
+					flex: 1 1 0;
+
+					.el-title {
+						display: block;
+						font-weight: 800;
+					}
+					.el-text {
+						display: block;
+						max-width: 31rem;
+						margin-top: 0.625rem;
+					}
+				}
+				.el-tags {
+					flex: 0 0 100%;
+					order: 1;
+					display: flex;
+					align-items: center;
+					gap: 1rem;
+					font-size: 0.875rem;
+					font-weight: 700;
+
+					.tags-contract {
+						padding: 0.5rem 1.0625rem;
+						border-radius: 99rem;
+						background: $colorblue;
+						color: $colorwhite;
+					}
+				}
+				.el-arrow {
+					flex: none;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					width: 3.4375rem;
+					height: 3.4375rem;
+					border: 0.0625rem solid rgba($colorblue, .35);
+					border-radius: 50%;
+					transition: background .35s $easeout;
+				}
+
+				&:hover {
+					padding-left: 1rem;
+
+					.el-arrow {
+						background: $colorblue;
+						color: $colorpink;
+					}
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-jobs {
+		.jobs-list {
+			.list-el {
+				.el-inner {
+					flex-wrap: nowrap;
+					gap: 0;
+
+					.el-team {
+						flex: 0 0 12.5rem;
+					}
+					.el-content {
+						padding-right: 1.5rem;
+					}
+					.el-tags {
+						flex: none;
+						order: 0;
+						margin-right: 2.75rem;
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,145 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+ADRESS COMPONENT
+------------------------------- */
+.cbo-adress {
+	position: relative;
+	background: $colorblue;
+	color: $colorwhite;
+	overflow: hidden;
+
+	.adress-picture {
+		position: relative;
+		margin-bottom: 1.25rem;
+
+		.picture-frame {
+			aspect-ratio: 1/1;
+			clip-path: polygon(50% 0, 100% 25%, 100% 100%, 0 100%, 0 25%);
+
+			img {
+				filter: grayscale(.35) contrast(1.05);
+			}
+			&::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: $colorblue;
+				mix-blend-mode: multiply;
+				opacity: .55;
+			}
+		}
+		.cbo-wave {
+			position: absolute;
+			right: -1.875rem;
+			bottom: 5.875rem;
+			width: 7.5rem;
+			height: 8.75rem;
+
+			path{
+				fill: $colorpink;
+			}
+		}
+	}
+
+	.adress-content{
+		position: relative;
+		z-index: 1;
+
+		.content-text {
+			margin: 2.5rem 0 0;
+		}
+		.content-list {
+			margin: 1.875rem 0 0;
+
+			.list-el {
+				display: flex;
+				justify-content: space-between;
+				gap: 1.5rem;
+				padding: 0.875rem 0;
+				border-top: 0.0625rem solid rgba($colorwhite, .3);  
+
+				&:last-child {
+					border-bottom: 0.0625rem solid rgba($colorwhite, .3);
+				}
+			}
+			dd {
+				text-align: right;
+			}
+		}
+		.content-buttons {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.625rem;
+			margin-top: 2.875rem;
+
+			.cbo-button{
+				width: 100%;
+			}
+		}
+	}
+
+	.adress-shape {
+		position: absolute;
+		right: -3rem;
+		bottom: 2.5rem;
+		width: 12.75rem;
+		height: 7.75rem;
+		fill: $colorbluemedium;
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-adress {
+		.adress-inner {
+			display: flex;
+			justify-content: space-between;
+		}
+		.adress-picture{
+			width: 50%;
+			max-width: 33.125rem;
+			margin-bottom: 0;
+
+			.picture-frame {
+				height: 100%;
+				width: 100%;
+			}
+		}
+
+		.adress-content{
+			padding-left: 1.875rem;
+			width: 50%;
+			max-width: 33.125rem;
+
+			.content-buttons{
+				display: flex;
+
+				.cbo-button{
+					width: auto;
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+LARGE SCREEN
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+	.cbo-adress {
+		.adress-content{
+			padding-left: 0;
+
+			.content-buttons{
+				gap: 0 0.875rem;
+			}
+		}
+		.adress-shape {
+			right: -5rem;
+			bottom: 6rem;
+		}
+	}
+}

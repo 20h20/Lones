@@ -1,0 +1,86 @@
+/* -------------------------------
+SINGLE OFFRE
+------------------------------- */
+.cbo-singleoffre {
+	.singleoffre-layout {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: 2.5rem;
+
+		.singleoffre-content {
+			max-width: 47.5rem;
+		}
+
+		.sidebar-card {
+			padding: 1.875rem 1.25rem;
+			background: $colorbluelight;
+			color: $colorblue;
+
+			.card-title {
+				margin-bottom: 1.25rem;
+			}
+			.card-list {
+				margin: 0;
+
+				.list-el {
+					display: flex;
+					justify-content: space-between;
+					align-items: baseline;
+					gap: 1rem;
+					padding: 0.875rem 0;
+					border-top: 0.0625rem solid rgba($colorbluemedium, .5);
+
+					dt {
+						font-size: 0.875rem;
+						text-transform: uppercase;
+					}
+					dd {
+						margin: 0;
+						font-weight: 700;
+						text-align: right;
+					}
+				}
+			}
+			.card-button {
+				width: 100%;
+				margin-top: 1.25rem;
+			}
+		}
+	}
+	.singleoffre-apply {
+		background: $colorblue;
+
+		.contact-content{
+			color: $colorwhite;
+
+			.contact-uptitle {
+				border-color: $colorwhite;
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-singleoffre {
+		.singleoffre-layout {
+			flex-direction: row;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 5rem;
+
+			.singleoffre-sidebar {
+				flex: none;
+				position: sticky;
+				top: 10rem;
+				width: 22.5rem;
+
+				.sidebar-card{
+					padding: 2.5rem;
+				}
+			}
+		}
+	}
+}

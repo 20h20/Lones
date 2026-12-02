@@ -1,0 +1,107 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+QUICK LINKS COMPONENT
+------------------------------- */
+.cbo-quicklinks {
+	background: $colorbluelight;
+
+	.quicklinks-list {
+		margin-top: 2.5rem;
+		border-bottom: 0.0625rem solid rgba($colorblue, .35);
+
+		.list-el {
+			border-top: 0.0625rem solid rgba($colorblue, .35);
+
+			.el-inner {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 0 0.875rem;
+				position: relative;
+				padding: 1.75rem 0;
+
+				.el-content{
+					display: block;
+				}
+
+				.el-group {
+					display: block;
+					font-size: 0.75rem;
+					font-weight: bold;
+					text-transform: uppercase;
+					opacity: .7;
+				}
+				.el-title {
+					font-weight: bold;
+					display: block;
+					margin: 0.375rem 0 0.875rem 0;
+				}
+				.el-text {
+					display: block;
+				}
+				.el-arrow {
+					flex-shrink: 0;
+					width: 3.4375rem;
+					height: 3.4375rem;
+					border: 0.0625rem solid rgba($colorblue, .35);
+					border-radius: 99rem;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+
+					i {
+						color: $colorpink;
+					}
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-quicklinks {
+		.quicklinks-list {
+			.list-el {
+				.el-inner {
+					background: linear-gradient($colorblue, $colorblue) left / 0 100% no-repeat;
+					transition: background-size .5s $easeout, color .3s $easeout, padding .5s $easeout;
+
+					.el-content{
+						flex: 1;
+						display: flex;
+						align-items: center;
+					}
+					.el-group {
+						flex: 0 0 18%;
+						padding-right: 1.25rem;
+					}
+					.el-title {
+						flex: 0 0 38%;
+						margin: 0;
+						padding-right: 1.875rem;
+					}
+					.el-text {
+						flex: 1;
+						max-width: 27.5rem;
+						padding-right: 1.5rem;
+					}
+				}
+				a.el-inner:hover,
+				a.el-inner:focus-visible {
+					padding-left: 1.25rem;
+					padding-right: 1.25rem;
+					background-size: 100% 100%;
+					color: $colorwhite;
+
+					.el-arrow {
+						border-color: $colorwhite;
+					}
+				}
+			}
+		}
+	}
+}

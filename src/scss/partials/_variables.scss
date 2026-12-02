@@ -1,0 +1,105 @@
+// Fonts
+$fontprimary: "Red Hat Display";
+
+
+// Colors
+$colorwhite     : #FFF;
+
+$colorbluedark    : #232369;
+$colorblue    : #29297B;
+$colorbluemedium   : #31328F;
+$colorbluelight : #EAEAF2;
+$coloraqua      : #7fc5c5;
+$coloraqualight   : #E4F2F3;
+$colorpink : #b791be;
+$colorpinklight : #E2C4DF;
+
+// Couleur du back-office
+$colorjb : #e08c81;
+
+
+
+
+
+
+
+
+
+
+
+// Font
+$fontsecondary: "Red Hat Display", system-ui, sans-serif;
+$fontdisplay: $fontsecondary;
+
+// Colors — charte LÔNES
+$colorblack     : #000;
+$colorindigo    : #29297B;
+$colorindigo2   : #31328F;
+$colorindigodeep: #232370;
+$colorlilac     : #C792C3;
+$colorlilacsoft : #E2C4DF;
+$colorteal      : #7ECBCB;
+$colormist      : #EAEAF2;
+$colorpaper     : #FAFAFA;
+$colorrule      : rgba($colorwhite, .45);
+$colorruleink   : rgba($colorindigo, .35);
+
+// Anciens noms (thème de départ) redirigés vers la charte LÔNES
+$colorbrowndark : $colorindigo;
+$colorbrown : $colorindigo;
+$colorpinkmedium : $colorlilacsoft;
+$colorpinklight : $colormist;
+$colorpinkxlight : $colorwhite;
+$colorstar : #FFA952;
+$colorsuccess   : #2AD895;
+
+// Borders radius
+// Charte LÔNES : angles droits
+$borderxsmall : 0;
+$bordersmall : 0;
+$bordermedium : 0;
+$borderxlarge : 5rem;
+
+
+// Animations
+$easeinout : cubic-bezier(0.215, 0.600, 0.270, 0.995);
+$easeout : cubic-bezier(.16, 1, .3, 1);
+
+// Gabarit
+$wrap : 73.125rem; // 1170px
+
+
+//== Media queries breakpoints
+
+// Extra small screen / phone
+$screen-xs: 30rem !default;
+$screen-xs-min: $screen-xs !default;
+$screen-phone: $screen-xs-min !default;
+
+// Small screen / tablet
+$screen-sm: 48rem !default;
+$screen-sm-min: $screen-sm !default;
+$screen-tablet: $screen-sm-min !default;
+
+// Medium screen / desktop
+//** Deprecated `$screen-md` as of v3.0.1
+$screen-md: 64rem !default;
+$screen-md-min: $screen-md !default;
+$screen-desktop: $screen-md-min !default;
+
+// Large screen / wide desktop
+$screen-lg: 80rem !default;
+$screen-lg-min: $screen-lg !default;
+$screen-lg-desktop: $screen-lg-min !default;
+
+// XLarge screen / wide desktop
+$screen-xl: 105rem !default;
+$screen-xl-min: $screen-xl !default;
+$screen-xl-desktop: $screen-xl-min !default;
+
+// So media queries don't overlap when required, provide a maximum
+$screen-xs-max: ($screen-sm-min - 1) !default;
+$screen-sm-max: ($screen-md-min - 1) !default;
+$screen-md-max: ($screen-lg-min - 1) !default;
+$screen-lg-max: ($screen-xl-min - 1) !default;
+

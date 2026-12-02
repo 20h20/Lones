@@ -1,0 +1,67 @@
+/* -------------------------------
+CONTAINER MICRO COMPONENT
+------------------------------- */
+.cbo-overflow-container{
+  margin: 70px auto;
+
+  .cbo-container {
+    margin-bottom: 0;
+    margin-top: 0;
+  }
+}
+.cbo-container {
+  margin: 70px auto;
+  max-width: 1380px;
+  padding: 0 20px;
+  position: relative;
+  width: 100%;
+
+  &.container--nomargin{
+    margin: 0 auto;
+  }
+  &.container--padding {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 70px;
+    padding-bottom:70px;
+  }
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+  .cbo-container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+  .cbo-overflow-container{
+    margin: 130px auto;
+  }
+  .cbo-container {
+    margin: 130px auto;
+    padding-left: 60px;
+    padding-right: 60px;
+
+    &.container--padding {
+      padding-top: 130px;
+      padding-bottom: 130px;
+    }
+  }
+}
+
+/* -------------------------------
+LARGE SCREENS
+------------------------------- */
+@media (min-width: 1500px) {
+  .cbo-container {
+    padding-left: 100px;
+    padding-right: 100px;
+  }
+}

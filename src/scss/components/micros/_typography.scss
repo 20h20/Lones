@@ -1,0 +1,225 @@
+/* -------------------------------
+TYPOGRAPHY
+------------------------------- */
+@font-face {
+    font-family: 'Red Hat Display';
+    src: url('../fonts/RedHatDisplay-Bold.woff2') format('woff2'),
+        url('../fonts/RedHatDisplay-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Red Hat Display';
+    src: url('../fonts/RedHatDisplay-Light.woff2') format('woff2'),
+        url('../fonts/RedHatDisplay-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Red Hat Display';
+    src: url('../fonts/RedHatDisplay-Regular.woff2') format('woff2'),
+        url('../fonts/RedHatDisplay-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+ul{
+	margin:0;
+	padding:0;
+
+	li{
+		list-style-type: none;
+	}
+}
+
+a{
+	text-decoration:none;
+	color: inherit;
+}
+
+.cbo-title-1, .cbo-title-1 h1, .cbo-title-1 h2, .cbo-title-1 h3, .cbo-title-1 h4.cbo-title-1 h5, .cbo-title-1 p, .cbo-cms h1,
+.cbo-title-2, .cbo-title-2 h1, .cbo-title-2 h2, .cbo-title-2 h3, .cbo-title-2 h4.cbo-title-2 h5, .cbo-title-2 p, .cbo-cms h2,
+.cbo-title-3, .cbo-title-3 h1, .cbo-title-3 h2, .cbo-title-3 h3, .cbo-title-3 h4.cbo-title-3 h5, .cbo-title-3 p, .cbo-cms h3,
+.cbo-title-4, .cbo-title-4 h1, .cbo-title-4 h2, .cbo-title-4 h3, .cbo-title-4 h4.cbo-title-4 h5, .cbo-title-4 p, .cbo-cms h4,
+.cbo-title-5, .cbo-title-5 h1, .cbo-title-5 h2, .cbo-title-5 h3, .cbo-title-5 h4.cbo-title-5 h5, .cbo-title-5 p, .cbo-cms h5{
+	margin: 0;
+	font-weight: 300;
+	text-transform: uppercase;
+
+	strong, b{
+		font-weight: bold;
+	}
+	&.title--pink{
+		color: $colorpink;
+	}
+}
+
+.cbo-title-1, .cbo-title-1 h1, .cbo-title-1 h2, .cbo-title-1 h3, .cbo-title-1 h4.cbo-title-1 h5, .cbo-title-1 p, .cbo-cms h1{
+	font-size: 40px;
+	line-height: 1.2;
+}
+
+.cbo-title-2, .cbo-title-2 h1, .cbo-title-2 h2, .cbo-title-2 h3, .cbo-title-2 h4.cbo-title-2 h5, .cbo-title-2 p, .cbo-cms h2{
+	font-size: 32px;
+	line-height: 1;
+}
+
+.cbo-title-3, .cbo-title-3 h1, .cbo-title-3 h2, .cbo-title-3 h3, .cbo-title-3 h4.cbo-title-3 h5, .cbo-title-3 p, .cbo-cms h3{
+	text-transform: none;
+	font-size: 28px;
+	line-height: 1.05;
+}
+
+.cbo-title-4, .cbo-title-4 h1, .cbo-title-4 h2, .cbo-title-4 h3, .cbo-title-4 h4.cbo-title-4 h5, .cbo-title-4 p, .cbo-cms h4{
+	text-transform: none;
+	font-size: 24px;
+	line-height: 1.15;
+}
+
+.cbo-chapo{
+	font-size: 20px;
+	line-height: 1.5;
+}
+
+.cbo-uptitle{
+	display: table;
+	margin-bottom: 30px;
+	padding-top: 14px;
+	border-top: 1px solid $colorblue;
+	font-size: 14px;
+	line-height: 1.2;
+	font-weight: bold;
+	text-transform: uppercase;
+
+	&.uptitle--pink{
+		color: $colorpink;
+		border-top: 1px solid $colorpink;
+	}
+	&.uptitle--white{
+		color: $colorwhite;
+		border-top: 1px solid $colorwhite;
+	}
+}
+
+.cbo-cms{
+	&.cms--pink{
+		color: $colorpink;
+	}
+	h1,h2,h3,h4,h5{
+		margin: 30px 0 15px 0;
+
+		&:first-child{
+			margin-top: 0;
+		}
+	}
+	p{
+		margin: 14px 0;
+
+		&:last-child{
+			margin-bottom: 0;
+		}
+		&:first-child{
+			margin-top: 0;
+		}
+	}
+	a:not(.cbo-button){
+		color:$colorpink;
+		font-weight: bold;
+		text-decoration:underline;
+
+		&:hover {
+			text-decoration: none;
+		}
+	}
+	strong, b{
+		color: $colorpink;
+	}
+	ul{
+		li{
+			position:relative;
+			margin: 16px 0;
+
+			&:before{
+				font-family:"icons";
+				content:"\f101";
+				color: $colorpink;
+				margin-right: 10px;
+			}
+			&:last-child{
+				margin-bottom: 0;
+			}
+			&::marker{
+				color: $colorpink;
+				margin-right: 10px;
+			}
+		}
+	}
+	blockquote{
+		position: relative;
+		margin: 50px 0;
+		padding: 24px;
+		background: $coloraqua;
+		font-size: 20px;
+		line-height: 1.5;
+		font-weight: 600;
+
+		&::before{
+			content: '«';
+			display: block;
+			margin-bottom: 16px;
+			color: $colorpink;
+			font-size: 72px;
+			line-height: .6;
+			font-weight: bold;
+		}
+
+		p{
+			margin: 0;
+
+			& + p{
+				margin-top: 16px;
+			}
+		}
+		strong, b{
+			color: inherit;
+			font-weight: 800;
+		}
+	}
+	hr{
+		border: 0;
+		border-bottom: 1px solid $colorpink;;
+		margin: 50px 0;
+	}
+
+	.cbo-button{
+		margin-top: 40px;
+	}
+	img{
+		display: block;
+		margin: 0 auto;
+		border-radius: $bordermedium;
+		overflow: hidden;
+		max-width: 100%;
+		height: auto;
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREENS
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-title-1, .cbo-title-1 h1, .cbo-title-1 h2, .cbo-title-1 h3, .cbo-title-1 h4.cbo-title-1 h5, .cbo-title-1 p, .cbo-cms h1{
+		font-size: 60px;
+	}
+	.cbo-title-2, .cbo-title-2 h1, .cbo-title-2 h2, .cbo-title-2 h3, .cbo-title-2 h4.cbo-title-2 h5, .cbo-title-2 p, .cbo-cms h2{
+		font-size: 50px;
+	}
+	.cbo-chapo{
+		font-size: 22px;
+	}
+}

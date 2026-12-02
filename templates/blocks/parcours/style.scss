@@ -1,0 +1,164 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+PARCOURS COMPONENT
+------------------------------- */
+.cbo-parcours {
+	overflow-x: clip; /* la photo principale va jusqu'au bord de l'écran */
+	.parcours-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 2.5rem;
+	}
+
+	.parcours-list {
+		margin: -1.25rem 0;
+
+		.list-el {
+			margin: 1.25rem 0;
+			position: relative;
+			display: flex;
+			align-items: center;
+			gap: 1.5rem;
+			padding: 1.25rem;
+			background: $coloraqualight;
+			transition: background .35s $easeout;
+
+			.el-text {
+				flex: 1 1 auto;
+				min-width: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 0.25rem;
+			}
+			.el-label {
+				font-weight: 300;
+			}
+			.el-title {
+				font-weight: bold;
+
+				&::after {
+					content: '';
+					position: absolute;
+					inset: 0;
+				}
+			}
+			.el-arrow {
+				flex: none;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 3.5rem;
+				height: 3.5rem;
+				background: $colorblue;
+				color: $colorwhite;
+				transition: background .35s $easeout;
+			}
+			&:hover {
+				background: darken($coloraqua, 3%);
+
+				.el-arrow::before {
+					transform: translateX(0.25rem);
+				}
+			}
+		}
+	}
+	.parcours-pictures {
+		display: none;
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-parcours {
+		.parcours-inner {
+			flex-direction: row;
+			gap: 0;
+		}
+
+		.parcours-list {
+			flex: 568 1 0;
+		}
+
+		.parcours-pictures {
+			flex: 602 1 0;
+			display: block;
+			position: relative;
+
+			.pictures-main,
+			.pictures-secondary,
+			.pictures-roof {
+				will-change: translate;
+			}
+
+			.pictures-main {
+				position: absolute;
+				top: 0;
+				right: calc(-1 * #{"max(var(--gutter), (100vw - 73.125rem) / 2)"});
+				width: 25rem;
+				height: 33.75rem;
+			}
+			.pictures-secondary {
+				position: absolute;
+				z-index: 1;
+				top: 19.375rem;
+				left: 2.5rem;
+				width: 18.75rem;
+				height: 16.875rem;
+
+				.parcours-wave {
+					position: absolute;
+					z-index: 1;
+					top: 42%;
+					left: -3.75rem;
+					width: 7.5rem;
+					height: 8.75rem;
+					fill: $colorwhite;
+				}
+			}
+
+			.pictures-roof {
+				display: none;
+			}
+		}
+	}
+}
+
+/* -------------------------------
+LARGE SCREEN
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+	.cbo-parcours {
+		.parcours-list {
+			.list-el {
+				padding: 1.875rem;
+
+				.el-arrow{
+					width: 5rem;
+					height: 5rem;
+				}
+			}
+		}
+
+		.parcours-pictures {
+			.pictures-secondary {
+				left: auto;
+				right: calc(14.4375rem - #{"max(var(--gutter), (100vw - 73.125rem) / 2)"});
+				width: 23.4375rem;
+				height: 20.9375rem;
+			}
+			.pictures-roof {
+				display: block;
+				position: absolute;
+				bottom: -6.25rem;
+				left: 12.5rem;
+				width: 18.75rem;
+				height: 11.4375rem;
+				transform: rotate(180deg);
+				fill: $coloraqualight;
+			}
+		}
+	}
+}

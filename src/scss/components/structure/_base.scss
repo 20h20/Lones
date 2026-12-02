@@ -1,0 +1,146 @@
+html {
+	--gutter: clamp(16px, 4vw, 40px);
+	min-height:100%;
+	margin: 0 !important;
+	scroll-behavior: smooth;
+	scroll-padding-top: 160px;
+
+	&.html--hidden{
+		overflow: hidden;
+	}
+
+	/* Smooth scroll Lenis */
+	&.lenis, &.lenis body {
+		height: auto;
+	}
+	&.lenis-smooth {
+		scroll-behavior: auto !important;
+	}
+	&.lenis-stopped {
+		overflow: hidden;
+	}
+}
+
+
+
+
+
+
+
+body{
+	position: relative;
+	color:$colorblue;
+	background: $colorwhite;
+	font-family: $fontprimary;
+	font-weight: normal;
+	width: 100%;
+	min-height: 100%;
+	font-size: 18px;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
+	margin: 0;
+	hyphens: inherit;
+
+	&:after{
+		content: '';
+		position:fixed;
+		top: 0;
+		left: 0;
+		width:100%;
+		height:100%;
+		z-index:4;
+		opacity:0;
+		visibility:hidden;
+		pointer-events: none;
+		background-color:rgba($colorblack, 0);
+		transition:all .4s cubic-bezier(.694,.048,.335,1);
+	}
+	&.body-noscroll{
+		overflow: hidden;
+	}
+	&.menu--open{
+		&:after{
+			background-color:rgba($colorblack, 0.8);
+			opacity: 1;
+			visibility:visible;
+			backdrop-filter: blur(14px);
+		}
+	}
+	&:not(.wp-admin){
+		#wpadminbar{
+			top: inherit;
+			bottom: 0;
+			position: fixed;
+		}
+	}
+}
+
+*{
+	box-sizing: border-box;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0,0,0,0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.skip-link {
+	position: absolute;
+	top: -100%;
+	left: 16px;
+	z-index: 9999;
+	padding: 8px 16px;
+	background: $colorbrown;
+	color: $colorwhite;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	border-radius: 0 0 $bordermedium $bordermedium;
+	transition: top 0.2s;
+
+	&:focus {
+		top: 0;
+	}
+}
+
+:focus-visible {
+	outline: 3px solid $colorteal;
+	outline-offset: 3px;
+}
+
+figure{
+	margin: 0;
+}
+button{
+	background: none;
+	border: 0;
+	padding: 0;
+}
+
+::selection{
+	background: $colorlilac;
+	color: $colorindigo;
+}

@@ -1,0 +1,45 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+TEXT TWO COLUMNS COMPONENT
+------------------------------- */
+.cbo-textwocol {
+	.textwocol-list {
+		display: flex;
+		flex-direction: column;
+		gap: 2.5rem;
+		margin-top: 3.75rem;
+
+		.list-el {
+			padding-top: 0.875rem;
+			border-top: 0.0625rem solid $colorblue;
+
+			.el-title {
+				margin: 0;
+ 				font-weight: bold;
+			}
+			.el-text {
+				margin-top: 1.25rem;
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-textwocol {
+		.textwocol-list {
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: 2.75rem 1.875rem;
+			margin-top: 5rem;
+
+			.list-el {
+				flex: 0 0 calc(50% - 0.9375rem);
+				min-width: 0;
+			}
+		}
+	}
+}

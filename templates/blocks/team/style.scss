@@ -1,0 +1,172 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+TEAM COMPONENT
+------------------------------- */
+.cbo-team {
+	background: $coloraqualight;
+
+	.team-head {
+		.head-text {
+			margin: 1.875rem 0 0;
+		}
+	}
+
+	.team-list {
+		display: flex;
+		flex-wrap: wrap;
+		margin: 3.125rem -0.5rem -2rem;
+
+		.list-el {
+			width: 50%;
+			margin-bottom: 2rem;
+			padding: 0 0.5rem;
+
+			.el-picture {
+				aspect-ratio: 4/5;
+
+				img {
+					filter: grayscale(.35) contrast(1.05);
+				}
+				&:after {
+					content: '';
+					position: absolute;
+					inset: 0;
+					background: $colorbluemedium;
+					mix-blend-mode: multiply;
+					opacity: .35;
+				}
+			}
+			.el-name {
+				display: block;
+				margin: 1.125rem 0 0;
+				line-height: 1.1;
+				font-weight: bold;
+			}
+			.el-role {
+				display: block;
+				margin-top: 0.25rem;
+				font-size: 0.9375rem;
+				line-height: 1.35;
+			}
+
+			.el-join {
+				position: relative;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				overflow: hidden;
+				aspect-ratio: 4/5;
+				padding: 1.25rem;
+				background: $colorblue;
+				color: $colorwhite;
+				transition: background .5s $easeout;
+
+				&:hover,
+				&:focus-visible {
+					background: $colorbluemedium;
+
+					.join-link .icon {
+						transform: translateX(0.25rem);
+					}
+				}
+
+				.join-wave {
+					position: absolute;
+					top: 1.5rem;
+					right: -1.25rem;
+					width: 5.25rem;
+					height: 6.125rem;
+					fill: $colorpink;
+					opacity: .6;
+				}
+				.join-title {
+					position: relative;
+ 					font-size: 1.25rem;
+					line-height: 1.05;
+					font-weight: 300;
+					text-transform: uppercase;
+				}
+				.join-link {
+					position: relative;
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					gap: 0.625rem;
+					padding-top: 1.125rem;
+					border-top: 0.0625rem solid rgba($colorwhite, .45);
+					font-size: 0.875rem;
+					line-height: 1.2;
+					font-weight: 500;
+
+					.icon {
+						color: $colorpink;
+						transition: transform .35s $easeout;
+					}
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-team {
+		.team-head {
+			display: flex;
+			align-items: flex-end;
+			justify-content: space-between;
+			column-gap: 4.375rem;
+
+			.head-title {
+				width: 50%;
+			}
+			.head-text {
+				width: 50%;
+				margin: 0;
+			}
+		}
+
+		.team-list {
+			margin: 3.75rem -0.9375rem -3rem;
+
+			.list-el {
+				width: 33.33333%;
+				padding: 0 0.9375rem;
+
+				.el-name {
+					font-size: 1.25rem;
+				}
+				.el-join {
+					padding: 1.875rem;
+
+					.join-wave {
+						opacity: 1;
+					}
+					.join-title {
+						padding-right: 2.5rem;
+						font-size: 1.625rem;
+					}
+					.join-link {
+						font-size: 1rem;
+					}
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+LARGE SCREEN
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+	.cbo-team {
+		.team-list {
+			.list-el {
+				width: 25%;
+			}
+		}
+	}
+}

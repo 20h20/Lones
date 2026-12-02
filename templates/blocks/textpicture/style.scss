@@ -1,0 +1,169 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+TEXT PICTURE COMPONENT
+------------------------------- */
+.cbo-textpicture {
+	.textpicture-head {
+		margin-bottom: 1.875rem;
+	}
+
+	.textpicture-wrap {
+		.textpicture-picture {
+			position: relative;
+			padding-bottom: 85%;
+			margin-bottom: 1.875rem;
+
+			.picture-inner {
+				position: absolute;
+				inset: 0;
+				overflow: hidden;
+			}
+			&:after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: $colorbluemedium;
+				mix-blend-mode: multiply;
+				opacity: .35;
+				pointer-events: none;
+			}
+			.textpicture-wave {
+				position: absolute;
+				z-index: 1;
+				right: -1.25rem;
+				bottom: 2.625rem;
+				width: 7.5rem;
+				height: 8.75rem;
+				fill: $colorpink;
+			}
+		}
+
+		.textpicture-content {
+			.content-numbers {
+				.numbers-el {
+					margin-top: 1.875rem;
+					padding-top: 1.125rem;
+					border-top: 0.0625rem solid $colorblue;
+
+					.el-number {
+						font-size: 3.25rem;
+						line-height: 1;
+						font-weight: 300;
+					}
+					.el-label {
+						margin-top: 0.5rem;
+						font-size: 1rem;
+						line-height: 1.35;
+					}
+				}
+			}
+		}
+	}
+
+	&.textpicture--blue {
+		background: $colorblue;
+		color: $colorwhite;
+
+		.textpicture-wrap {
+			.textpicture-picture {
+				.textpicture-wave {
+					fill: $colorwhite;
+				}
+			}
+			.textpicture-content {
+				.content-numbers {
+					.numbers-el {
+						border-color: rgba($colorwhite, .45);
+
+						.el-label {
+							color: $colorpink;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+SMALL SCREENS
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+	.cbo-textpicture {
+		.textpicture-wrap {
+			.textpicture-content {
+				.content-numbers {
+					display: flex;
+					margin: 1.25rem -1.25rem 0;
+
+					.numbers-el {
+						width: 50%;
+						margin: 1.875rem 1.25rem 0;
+					}
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-textpicture {
+		.textpicture-wrap {
+			display: flex;
+			justify-content: space-between;
+			column-gap: 4.375rem;
+
+			.textpicture-picture{
+				width: 50%;
+				max-width: 29.375rem;
+				padding-bottom: 0;
+				margin-bottom: 0;
+
+				.textpicture-wave {
+					right: -1.875rem;
+				}
+			}
+			.textpicture-content{
+				width: 50%;
+			}
+		}
+
+		&.textpicture--right {
+			.textpicture-wrap {
+				flex-direction: row-reverse;
+
+				.textpicture-picture {
+					.textpicture-wave {
+						right: auto;
+						left: -1.875rem;
+						transform: scaleY(-1);
+					}
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+LARGE SCREEN
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+	.cbo-textpicture {
+		.textpicture-head {
+			margin-bottom: 4.375rem;
+		}
+		.textpicture-wrap {
+			column-gap: 8.125rem;
+
+			.textpicture-content {
+				.content-numbers {
+					margin-top: 3.125rem;
+				}
+			}
+		}
+	}
+}

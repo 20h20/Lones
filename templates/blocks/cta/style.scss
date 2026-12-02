@@ -1,0 +1,145 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+CTA COMPONENT
+
+------------------------------- */
+.cbo-cta {
+	position: relative;
+
+	&.cta--lightblue{
+		&:after{
+			content: '';
+			background: $colorbluelight;
+			width: 100%;
+			height: 50%;
+			position: absolute;
+			bottom: 0;
+			left: 0;
+		}
+		.cta-inner.cbo-container{
+			margin-bottom: 0;
+		}
+	}
+
+	.cta-inner {
+		position: relative;
+		z-index: 1;
+	}
+
+	.cta-box {
+		position: relative;
+		overflow: hidden;
+		padding: 3.5rem 1.5rem 3rem;
+		background: $colorblue;
+		color: $colorwhite;
+
+		.cta-uptitle,
+		.cta-content{
+			position: relative;
+			z-index: 1;
+		}
+
+		.cta-content{
+			.content-title{
+				margin-bottom: 1.5rem;
+
+				strong, b {
+					color: $colorpink;
+				}
+			}
+			.content-text {
+				color: rgba($colorwhite, .86);
+
+				.cta-button {
+					margin-top: 1.75rem;
+				}
+			}
+		}
+	}
+
+	.cta-bigwave {
+		position: absolute;
+		right: -5.625rem;
+		bottom: -7.5rem;
+		width: 18.75rem;
+		height: 21.25rem;
+		fill: $colorbluemedium;
+		pointer-events: none;
+		clip-path: inset(0 100% 0 0);
+		transition: clip-path 1.6s cubic-bezier(.16, 1, .3, 1) .35s;
+
+		g {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	.cta-box.anim-scroll .cta-bigwave {
+		clip-path: inset(0 0 0 0);
+	}
+
+	.cta-accent {
+		position: absolute;
+		z-index: 2;
+		top: -2.125rem;
+		right: 1.125rem;
+		width: 3.75rem;
+		height: 4.25rem;
+		fill: $colorpink;
+		pointer-events: none;
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-cta {
+		.cta-box {
+			padding: 5rem 3.125rem;
+
+			.cta-content{
+				display: flex;
+				justify-content: space-between;
+				gap: 0 5rem;
+
+				.content-title{
+					margin-bottom: 0;
+					width: 55%;
+				}
+				.content-text{
+					width: 45%;
+					max-width: 27.5rem;
+				}
+			}
+		}
+		.cta-bigwave {
+			right: auto;
+			left: -11.875rem;
+			top: 0;
+			bottom: auto;
+			width: 35rem;
+			height: 39.6875rem;
+		}
+		.cta-accent {
+			top: -3.625rem;
+			right: 4.5rem;
+			width: 6.5rem;
+			height: 7.375rem;
+		}
+	}
+}
+
+/* -------------------------------
+LARGE SCREEN
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+	.cbo-cta {
+		.cta-bigwave {
+			left: -12.5rem;
+			top: -0.625rem;
+			width: 42.5rem;
+			height: 48.1875rem;
+		}
+	}
+}

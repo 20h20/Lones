@@ -1,0 +1,31 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+BREADCRUMB MICRO COMPONENT
+------------------------------- */
+.cbo-breadcrumb{
+    margin: 0 0 2.5rem;
+    font-size: 0.75rem;
+
+    a{
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: rgba($colorwhite, .4);
+        text-decoration-thickness: 0.0625rem;
+        text-underline-offset: 0.25rem;
+        transition: text-decoration-color .3s $easeout;
+
+        &:hover,
+        &:focus-visible{
+            text-decoration-color: currentColor;
+        }
+    }
+    .breadcrumb-sep{
+        display: inline-block;
+        margin: 0 0.75rem;
+        letter-spacing: 0;
+    }
+    .breadcrumb_last{
+        opacity: .75;
+    }
+}

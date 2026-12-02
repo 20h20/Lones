@@ -1,0 +1,178 @@
+/* -------------------------------
+CONNEXION COMPONENT
+------------------------------- */
+.login{
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	padding: 0;
+	overflow-x: hidden;
+	background: $colorblue;
+	color: $colorblue;
+	font-family: $fontprimary;
+
+	&::before{
+		content: '';
+		position: fixed;
+		right: -120px;
+		bottom: -160px;
+		width: 520px;
+		height: 520px;
+		background: $colorbluemedium;
+		clip-path: polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%);
+		pointer-events: none;
+	}
+	#login{
+		position: relative;
+		z-index: 1;
+		width: 400px;
+		max-width: calc(100% - 32px);
+		padding: 40px 0;
+	}
+
+	h1{
+		a{
+			width: 170px;
+			height: 170px;
+			margin: 0 auto 24px;
+			background: url("../images/logo-footer.webp") no-repeat center;
+			background-size: contain;
+		}
+	}
+
+	/* carte */
+	form{
+		margin: 0;
+		padding: 40px;
+		border: 0;
+		border-radius: 0;
+		background: $colorwhite;
+		box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+	}
+
+	a,
+	label{
+		color: $colorblue;
+	}
+	label{
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	form .input,
+	input[type="text"],
+	input[type="password"],
+	input[type="email"]{
+		min-height: 48px;
+		margin-top: 6px;
+		padding: 0 14px;
+		border: 1px solid rgba($colorblue, .3);
+		border-radius: 0;
+		background: $colorbluelight;
+		box-shadow: none;
+		color: $colorblue;
+		font-size: 16px;
+		transition: border-color .3s $easeout, background .3s $easeout;
+
+		&:focus{
+			border-color: $colorpink;
+			background: $colorwhite;
+			outline: none;
+			box-shadow: 0 0 0 3px rgba($colorpink, .25);
+		}
+	}
+
+	.wp-pwd .button.wp-hide-pw{
+		min-height: 48px;
+		margin-top: 6px;
+		color: $colorblue;
+
+		&:focus{
+			border-color: $colorpink;
+			box-shadow: none;
+		}
+	}
+
+	input[type="checkbox"]{
+		border-color: rgba($colorblue, .4);
+		border-radius: 0;
+
+		&:focus{
+			border-color: $colorpink;
+			box-shadow: 0 0 0 2px rgba($colorpink, .3);
+		}
+	}
+	.forgetmenot{
+		margin-top: 12px;
+
+		label{
+			font-weight: normal;
+		}
+	}
+
+	.button.button-large,
+	.button-primary{
+		width: 100%;
+		min-height: 52px;
+		margin-top: 28px;
+		border: 0;
+		border-radius: 0;
+		background: $colorblue;
+		box-shadow: none;
+		text-shadow: none;
+		color: $colorwhite;
+		font-size: 15px;
+		font-weight: bold;
+		letter-spacing: .06em;
+		text-transform: uppercase;
+		transition: background .3s $easeout, color .3s $easeout;
+
+		&:hover,
+		&:focus{
+			background: $colorpink;
+			color: $colorblue;
+			box-shadow: none;
+		}
+	}
+	.submit{
+		clear: both;
+	}
+
+	#login_error,
+	.message,
+	.notice{
+		margin: 0 0 20px;
+		padding: 14px 18px;
+		border-left: 4px solid $colorpink;
+		background: $colorwhite;
+		box-shadow: none;
+		color: $colorblue;
+	}
+
+	#nav,
+	#backtoblog{
+		margin: 20px 0 0;
+		padding: 0;
+		text-align: center;
+	}
+	#nav a,
+	#backtoblog a{
+		color: rgba($colorwhite, .8);
+		font-size: 14px;
+		transition: color .3s $easeout;
+
+		&:hover,
+		&:focus{
+			color: $colorpink;
+		}
+	}
+
+	.privacy-policy-page-link a{
+		color: rgba($colorwhite, .6);
+	}
+	.language-switcher{
+		display: none;
+	}
+}

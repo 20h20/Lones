@@ -1,0 +1,48 @@
+/* -------------------------------
+KEYFRAMES
+------------------------------- */
+.slide-up,
+.slide-down,
+.slide-left,
+.slide-right,
+.scale-up,
+.scale-down{
+	opacity: 0;
+	transition:opacity .4s linear .25s, transform 1s $easeinout;
+}
+.slide-up{
+	transform: translateY(50%) scale(1);
+}
+.slide-down{
+	transform: translateY(-50%) scale(1);
+}
+.slide-left{
+	transform: translateX(9.375rem) scale(.95);
+}
+.slide-right{
+	transform: translateX(-9.375rem) scale(.95);
+}
+.anim-scroll{
+	opacity:1;
+	transform: translate(0,0) scale(1);
+}
+
+.word-wrapper {
+	display: inline-block;
+	overflow: hidden;
+	overflow-x: visible;
+	overflow-y: clip;
+	vertical-align: bottom;
+	padding: 0.15em 0 0.3em;
+	margin: -0.15em 0 -0.3em;
+}
+.word-anim {
+	display: inline-block;
+	transform: translateY(110%);
+}
+[data-word-anim].word-anim--ready .word-anim {
+	animation: wordSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes wordSlideUp {
+	to { transform: translateY(0); }
+}

@@ -1,0 +1,196 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+TESTIMONIALS COMPONENT
+------------------------------- */
+.cbo-testimonials {
+	background: $colorbluelight;
+	overflow-x: clip;
+
+	.testimonials-head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 2rem;
+
+		.testimonials-nav {
+			display: flex;
+			align-items: center;
+			gap: 0.625rem;
+
+			.nav-count {
+				margin: 0 1.25rem 0 0;
+				font-weight: 300;
+
+				b {
+					font-weight: bold;
+				}
+			}
+			.nav-arrow {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 3.75rem;
+				height: 3.75rem;
+				border: 0.0625rem solid $colorblue;
+				border-radius: 50%;
+				color: $colorblue;
+				cursor: pointer;
+				transition: background .35s $easeout, color .35s $easeout;
+
+				&.arrow--prev{
+					transform: rotate(180deg);
+				}
+				&:hover,
+				&:focus-visible {
+					background: $colorblue;
+					color: $colorwhite;
+				}
+			}
+		}
+	}
+
+	.testimonials-stage {
+		display: flex;
+		align-items: flex-start;
+		margin-top: 3.75rem;
+
+		.testimonials-slide {
+			position: relative;
+			flex: 0 0 100%;
+			min-width: 0;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 2.5rem;
+			align-items: center;
+			opacity: 0;
+			visibility: hidden;
+			transition: opacity .7s $easeout, visibility 0s .7s;
+
+			& + .testimonials-slide {
+				margin-left: -100%;
+			}
+			&.is-active {
+				z-index: 1;
+				opacity: 1;
+				visibility: visible;
+				transition: opacity .7s $easeout;
+
+				.slide-picture .picture-frame img {
+					transform: scale(1);
+					transition: transform 1.6s $easeout;
+				}
+			}
+
+			.slide-picture {
+				position: relative;
+				width: 100%;
+
+				.picture-frame {
+					position: relative;
+					aspect-ratio: 470 / 500;
+					overflow: hidden;
+					clip-path: polygon(50% 0, 100% 25%, 100% 100%, 0 100%, 0 25%);
+
+					img {
+						filter: grayscale(.3);
+						transform: scale(1.15);
+						transition: transform 0s .7s;
+					}
+					&::after {
+						content: '';
+						position: absolute;
+						inset: 0;
+						background: $colorbluemedium;
+						mix-blend-mode: multiply;
+						opacity: .4;
+					}
+				}
+				.slide-wave {
+					position: absolute;
+					right: -1.5rem;
+					bottom: 0.5rem;
+					width: 7.5rem;
+					height: 8.75rem;
+					fill: $colorpink;
+				}
+			}
+
+			.slide-content{
+				.slide-mark {
+						display: block;
+						color: $colorpink;
+						font-size: 6rem;
+						line-height: .6;
+						font-weight: bold;
+					}
+					.slide-headline {
+						margin: 2.25rem 0 0;
+						font-size: 2.125rem;
+						line-height: 1.05;
+						font-weight: bold;
+					}
+					.slide-quote {
+						margin: 2.25rem 0 0;
+						font-size: 1.25rem;
+						line-height: 1.7;
+					}
+					.slide-author {
+						display: flex;
+						flex-wrap: wrap;
+						align-items: center;
+						gap: 0.25rem;
+						margin-top: 2rem;
+						font-size: 0.875rem;
+
+						&::before {
+							content: '';
+							width: 3.75rem;
+							height: 0.125rem;
+							margin-right: 1.875rem;
+							background: $colorpink;
+						}
+						b {
+							font-weight: bold;
+						}
+					}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-testimonials {
+		.testimonials-head {
+			flex-wrap: nowrap;
+
+			.head-text {
+				flex: 0 1 auto;
+				max-width: 50rem;
+			}
+			.testimonials-nav {
+				flex: none;
+			}
+		}
+
+		.testimonials-stage {
+			.testimonials-slide {
+				flex-wrap: nowrap;
+				gap: 8.125rem;
+
+				.slide-picture {
+					flex: 470 1 0;
+					min-width: 0;
+				}
+				.slide-content {
+					flex: 570 1 0;
+					min-width: 0;
+				}
+			}
+		}
+	}
+}

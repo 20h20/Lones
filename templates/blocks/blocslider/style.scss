@@ -1,0 +1,222 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+BLOC SLIDER COMPONENT
+------------------------------- */
+.cbo-blocslider {
+	position: relative;
+	overflow: hidden;
+	background: linear-gradient($colorblue 0 calc(100% - 13rem), $colorbluelight calc(100% - 13rem) 100%);
+	color: $colorwhite;
+
+	.blocslider-picture {
+		position: absolute;
+		top: 74%;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		overflow: hidden;
+	}
+
+	.blocslider-head {
+		.blocslider-text {
+			margin: 2.5rem 0 0;
+		}
+	}
+
+	.blocslider-nav {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 1.25rem;
+		margin-top: 2.5rem;
+
+		.nav-arrow {
+			display: grid;
+			place-items: center;
+			width: 3.75rem;
+			height: 3.75rem;
+			font-size: 1.25rem;
+			border-radius: 50%;
+			background: $colorwhite;
+			color: $colorblue;
+			cursor: pointer;
+			transition: background .35s $easeout;
+
+			&.arrow--prev{
+				transform: rotate(180deg);
+			}
+			&:hover,
+			&:focus-visible {
+				background: $colorpink;
+			}
+		}
+		.nav-dots {
+			display: flex;
+			gap: 1rem;
+		}
+		.dots-el {
+			width: 0.8125rem;
+			height: 0.8125rem;
+			border: 0.0625rem solid $colorwhite;
+			border-radius: 50%;
+			cursor: pointer;
+			transition: background .35s $easeout;
+
+			&[aria-selected="true"] {
+				background: $colorwhite;
+			}
+		}
+	}
+
+	.blocslider-list {
+		display: flex;
+		gap: 1.25rem;
+		margin-top: 2.5rem;
+		--track-start: calc((100vw - 100%) / 2);
+		margin-right: calc((100% - 100vw) / 2);
+		margin-left: calc((100% - 100vw) / 2);
+		padding-right: var(--gutter);
+		padding-left: var(--track-start);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
+		.list-el {
+			flex: none;
+			display: flex;
+			flex-direction: column;
+			width: #{"min(85vw, 35.625rem)"};
+			padding: 1.25rem;
+			background: $colorwhite;
+			color: $colorindigo;
+			scroll-snap-align: start;
+
+			&.el--link {
+				position: relative;
+
+				.el-title {
+					transition: color .3s $easeout;
+				}
+				.el-link {
+					position: static;
+
+					i {
+						transition: transform .35s $easeout;
+					}
+					&:before {
+						content: '';
+						position: absolute;
+						z-index: 1;
+						inset: 0;
+					}
+					&:focus-visible {
+						outline: none;
+					}
+				}
+				&:hover,
+				&:focus-within {
+					.el-title {
+						color: $colorpink;
+					}
+					.el-link i {
+						transform: translateX(0.25rem);
+					}
+				}
+				&:has(.el-link:focus-visible) {
+					box-shadow: inset 0 0 0 0.125rem $colorpink;
+				}
+			}
+
+			.el-number {
+				font-size: 1.875rem;
+				line-height: 1;
+				font-weight: 300;
+			}
+			.el-title {
+				font-size: 2.125rem;
+				margin: 0.75rem 0 0;
+				font-weight: bold;
+			}
+			.el-subtitle {
+				margin: 1.5rem 0 0;
+				font-size: 1.25rem;
+				line-height: 1.35;
+				font-weight: 600;
+			}
+			.el-text {
+				margin: 0.25rem 0 0;
+				font-style: italic;
+			}
+			.el-link {
+				align-self: flex-end;
+				margin-top: auto;
+				padding-top: 1.75rem;
+				font-size: 0.9375rem;
+
+				i{
+					color: $colorpink;
+				}
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-blocslider {
+		background: linear-gradient($colorindigo 0 calc(100% - 16.375rem), $colormist calc(100% - 16.375rem) 100%);
+
+		.blocslider-picture {
+			top: 20.0625rem;
+			left: calc(50% - 5.3125rem);
+		}
+
+		.blocslider-head {
+			max-width: 29.375rem;
+		}
+
+		.blocslider-nav {
+			position: absolute;
+			top: 18.5rem;
+			right: var(--gutter);
+			margin: 0;
+		}
+
+		.blocslider-list {
+			--track-start: calc(12.5rem + (100vw - 100%) / 2);
+			margin-top: 4.375rem;
+		}
+	}
+}
+
+/* -------------------------------
+LARGE SCREEN
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+	.cbo-blocslider {
+		.blocslider-inner {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			align-items: flex-end;
+		}
+
+		.blocslider-nav {
+			position: static;
+		}
+
+		.blocslider-list {
+			flex: none;
+			width: 100vw;
+		}
+	}
+}

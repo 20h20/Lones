@@ -1,0 +1,32 @@
+// Custom template
+
+@font-face {
+    font-family:"icons";
+    src: url("../iconfont/icons.eot?a30d4c0adeb2f92cf9b43e10e843579f");
+    src: url("../iconfont/icons.eot?a30d4c0adeb2f92cf9b43e10e843579f#iefix") format("embedded-opentype"),
+		url("../iconfont/icons.woff?a30d4c0adeb2f92cf9b43e10e843579f") format("woff"),
+		url("../iconfont/icons.ttf?a30d4c0adeb2f92cf9b43e10e843579f") format("truetype"),
+		url("../iconfont/icons.svg?a30d4c0adeb2f92cf9b43e10e843579f#icons") format("svg");
+    font-weight:normal;
+    font-style:normal;
+    font-display:swap;
+    }
+
+.icon {
+    font-family:"icons";
+    display:inline-block;
+    font-style:normal;
+    speak:none;
+    -webkit-font-smoothing:antialiased;
+    font-size:1em;
+    line-height:1em;
+    vertical-align:baseline;
+    }
+
+// Icons
+.icon--arrow-next:before { content:"\f101"; }
+.icon--chevron:before { content:"\f102"; }
+.icon--logo-jb:before { content:"\f103"; }
+.icon--success:before { content:"\f104"; }
+.icon--uptitle:before { content:"\f105"; }
+.icon--warning:before { content:"\f106"; }

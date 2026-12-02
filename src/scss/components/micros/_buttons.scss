@@ -1,0 +1,96 @@
+/* -------------------------------
+BUTTONS MICRO COMPONENT
+Pilule avec chevron. Variantes : --white, --lilac, --outline (encre), --outline-light (sur fond sombre)
+------------------------------- */
+$chevron: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 14'%3E%3Cpath d='M1.5 1.2 7 7l-5.5 5.8' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E";
+
+
+
+
+
+
+
+.cbo-link{
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 1rem;
+	line-height: 1.2;
+	font-weight: 500;
+
+	&::after{
+		font-family:"icons";
+		content: '\f101';
+		font-size: 1.125rem;
+		color: $colorwhite;
+		transition: transform .35s $easeout;
+	}
+
+	&:hover::after,
+	&:focus-visible::after{
+		transform: translateX(0.25rem);
+	}
+	&.link--pink{
+		color: $colorpink;
+	}
+}
+
+input[type="submit"],
+.cbo-button{
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 32px;
+	min-height: 60px;
+	padding: 0 26px;
+	border-radius: 99rem;
+	background: $colorblue;
+	color: $colorwhite;
+	font-size: 16px;
+	line-height: 1;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background .35s $easeout, color .35s $easeout, border-color .35s $easeout;
+
+	&.button--outline{
+		border: 0.0625rem solid $colorblue;
+		color: $colorblue;
+	}
+
+	&::after{
+		content: '';
+		flex: none;
+		width: 9px;
+		height: 14px;
+		background: currentColor;
+		-webkit-mask: url($chevron) center / contain no-repeat;
+		mask: url($chevron) center / contain no-repeat;
+		transition: transform .35s $easeout;
+	}
+
+	&.button--white{
+		background: $colorwhite;
+		color: $colorblue;
+
+		&.button--outline{
+			background: transparent;
+			border: 0.0625rem solid $colorwhite;
+			color: $colorwhite;
+		}
+	}
+
+	&.button--pink{
+		background: $colorpink;
+		color: $colorblue;
+
+		&.button--outline{
+			background: transparent;
+			border: 0.0625rem solid $colorpink;
+			color: $colorpink;
+		}
+	}
+}
+
+input[type="submit"]::after{
+	content: none;
+}

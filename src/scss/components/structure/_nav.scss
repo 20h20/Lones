@@ -1,0 +1,291 @@
+/* -------------------------------
+NAVIGATION
+------------------------------- */
+.cbo-nav {
+	position: fixed;
+	inset: 0;
+	z-index: 30;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	-webkit-overflow-scrolling: touch;
+	padding: 150px 20px 40px;
+	background: $colorblue;
+	color: $colorwhite;
+	transform: translateY(-100%);
+	visibility: hidden;
+	transition: transform .6s $easeout, visibility 0s .6s;
+
+	&.nav--open {
+		transform: none;
+		visibility: visible;
+		transition: transform .6s $easeout;
+	}
+
+	.nav-list {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+
+		> li > a {
+			display: inline-flex;
+			align-items: center;
+			gap: 16px;
+			padding: 10px 0;
+			font-size: 24px;
+			line-height: 1.2;
+			font-weight: 300;
+			text-transform: uppercase;
+		}
+
+		> .menu-item-has-children > a::after {
+			font-family:"icons";
+			content:"\f101";
+			font-size: 16px;
+			color: $colorpink;
+			transition: all .4s;
+		}
+		> .submenu--open > a {
+			font-weight: 600;
+
+			&:after {
+				transform: rotate(-90deg);
+			}
+		}
+	}
+
+	.sub-menu {
+		display: none;
+		padding: 10px 0 24px;
+	}
+	.submenu--open > .sub-menu {
+		display: block;
+	}
+	.megamenu > .sub-menu > li > .sub-menu {
+		display: block;
+		padding: 0;
+	}
+
+	.menu-group {
+		display: block;
+		margin-top: 20px;
+		padding-top: 14px;
+		border-top: 2px solid $colorwhite;
+		color: $colorpink;
+		font-size: 12px;
+		line-height: 1;
+		font-weight: 700;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+	}
+
+	.sub-menu .sub-menu a,
+	.sub-menu > li > a:not(:has(.menu-group)) {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 16px 0;
+		border-bottom: 1px solid rgba($colorwhite, .16);
+		font-size: 17px;
+		font-weight: 500;
+	}
+	.megamenu > .sub-menu > li > a {
+		pointer-events: none;
+	}
+	.menu-desc{
+		display: none;
+	}
+
+	.nav-button {
+		margin-top: 34px;
+	}
+}
+
+/* -------------------------------
+LARGE SCREEN
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+	.cbo-nav {
+		position: static;
+		overflow: visible;
+		padding: 0;
+		background: none;
+		transform: none;
+		visibility: visible;
+		transition: none;
+
+		.nav-button {
+			display: none;
+		}
+
+		.nav-list {
+			flex-direction: row;
+			gap: 24px;
+
+			> li > a {
+				gap: 8px;
+				font-size: 16px;
+				line-height: 1;
+				font-weight: 500;
+				text-transform: none;
+				background: linear-gradient($colorpink, $colorpink) left bottom / 0 2px no-repeat;
+				transition: background-size .4s $easeout;
+			}
+			> li > a:hover,
+			> li.mega-open > a,
+			> .current-menu-item > a,
+			> .current-menu-ancestor > a {
+				background-size: 100% 2px;
+			}
+			> .current-menu-item > a,
+			> .current-menu-ancestor > a {
+				font-weight: 600;
+			}
+			> .menu-item-has-children > a::after {
+				font-size: 10px;
+				transform: rotate(90deg);
+			}
+			> .mega-open > a::after {
+				transform: rotate(-90deg);
+			}
+		}
+
+		.megamenu > .sub-menu {
+			position: absolute;
+			top: calc(var(--header-h, 150px) - 10px);
+			left: 0;
+			right: 0;
+			display: grid;
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+			gap: 48px;
+			padding: 48px 48px 56px;
+			isolation: isolate;
+			color: $colorindigo;
+			opacity: 0;
+			visibility: hidden;
+			transform: translateY(-12px);
+			transition: opacity .35s $easeout, transform .5s $easeout, visibility 0s .35s;
+
+			&::after {
+				content: '';
+				position: absolute;
+				z-index: -1;
+				inset: 0;
+				background: $colorwhite;
+				box-shadow: 0 24px 48px rgba($colorbluedark, .18);
+			}
+			&::before {
+				content: '';
+				position: absolute;
+				bottom: 100%;
+				left: 0;
+				right: 0;
+				height: calc(var(--header-h, 150px) / 2 - 15px);
+			}
+		}
+
+		.megamenu.mega-open {
+			> .sub-menu {
+				opacity: 1;
+				visibility: visible;
+				transform: none;
+				transition: opacity .35s $easeout, transform .5s $easeout;
+			}
+			
+		}
+
+		.nav-list > .menu-item-has-children:not(.megamenu) {
+			position: relative;
+
+			> .sub-menu {
+				position: absolute;
+				top: 100%;
+				left: -24px;
+				display: block;
+				min-width: 260px;
+				margin-top: 16px;
+				padding: 12px 24px;
+				background: $colorwhite;
+				box-shadow: 0 24px 48px rgba($colorbluedark, .18);
+				color: $colorindigo;
+				opacity: 0;
+				visibility: hidden;
+				transform: translateY(-8px);
+				transition: opacity .3s $easeout, transform .4s $easeout, visibility 0s .3s;
+
+				&::before {
+					content: '';
+					position: absolute;
+					bottom: 100%;
+					left: 0;
+					right: 0;
+					height: 16px;
+				}
+				a {
+					padding: 14px 0;
+					border-bottom-color: rgba($colorindigo, .14);
+					font-size: 15px;
+					transition: color .3s $easeout;
+
+					&:hover {
+						color: $colorpink;
+					}
+				}
+				li:last-child a {
+					border-bottom: 0;
+				}
+			}
+			&.mega-open > .sub-menu {
+				opacity: 1;
+				visibility: visible;
+				transform: none;
+				transition: opacity .3s $easeout, transform .4s $easeout;
+			}
+		}
+
+		.menu-group {
+			margin: 0 0 12px;
+			border-top-color: $colorpink;
+			color: $colorblue;
+		}
+		.megamenu .sub-menu .sub-menu a {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			column-gap: 16px;
+			padding: 18px 0;
+			border-bottom-color: rgba($colorindigo, .14);
+			font-weight: 700;
+			transition: color .3s $easeout;
+
+			&::after {
+				content: "\f101";
+				grid-column: 2;
+				grid-row: 1 / span 2;
+				align-self: center;
+				color: $colorpink;
+				font-family: "icons";
+				font-size: 12px;
+				transition: transform .4s $easeout;
+			}
+			&:hover {
+				color: $colorpink;
+
+				&::after {
+					transform: translateX(4px);
+				}
+			}
+		}
+		.menu-title {
+			display: block;
+		}
+		.menu-desc {
+			display: block;
+			font-size: 14px;
+			line-height: 1.45;
+			font-weight: 400;
+			opacity: .78;
+		}
+	}
+}
