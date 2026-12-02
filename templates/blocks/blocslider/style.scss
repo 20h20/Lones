@@ -95,7 +95,7 @@ BLOC SLIDER COMPONENT
 			width: #{"min(85vw, 35.625rem)"};
 			padding: 1.25rem;
 			background: $colorwhite;
-			color: $colorindigo;
+			color: $colorblue;
 			scroll-snap-align: start;
 
 			&.el--link {
@@ -173,7 +173,7 @@ MEDIUM SCREEN
 ------------------------------- */
 @media (min-width: $screen-md-min) {
 	.cbo-blocslider {
-		background: linear-gradient($colorindigo 0 calc(100% - 16.375rem), $colormist calc(100% - 16.375rem) 100%);
+		background: linear-gradient($colorblue 0 calc(100% - 16.375rem), $colorblue calc(100% - 16.375rem) 100%);
 
 		.blocslider-picture {
 			top: 20.0625rem;
