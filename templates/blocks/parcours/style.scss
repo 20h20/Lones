@@ -17,7 +17,9 @@ PARCOURS COMPONENT
 
 		.list-el {
 			margin: 1.25rem 0;
-			position: relative;
+		}
+
+		.el-link {
 			display: flex;
 			align-items: center;
 			gap: 1.5rem;
@@ -37,15 +39,10 @@ PARCOURS COMPONENT
 			}
 			.el-title {
 				font-weight: bold;
-
-				&::after {
-					content: '';
-					position: absolute;
-					inset: 0;
-				}
 			}
 			.el-accroche {
-				margin: 0.5rem 0 0;
+				display: block;
+				margin-top: 0.5rem;
 				max-width: 32rem;
 				font-size: 1rem;
 				line-height: 1.5;
@@ -62,7 +59,8 @@ PARCOURS COMPONENT
 				color: $colorwhite;
 				transition: background .35s $easeout;
 			}
-			&:hover {
+			&:hover,
+			&:focus-visible {
 				background: darken($coloraqua, 3%);
 
 				.el-arrow::before {
@@ -140,7 +138,7 @@ LARGE SCREEN
 @media (min-width: $screen-lg-min) {
 	.cbo-parcours {
 		.parcours-list {
-			.list-el {
+			.el-link {
 				padding: 1.875rem;
 
 				.el-arrow{
