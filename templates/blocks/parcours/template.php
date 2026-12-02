@@ -37,26 +37,23 @@ if ( ! function_exists('cbo_parcours_picture') ) {
 			<ul class="parcours-list">
 				<?php foreach ( $list as $index => $item ) :
 					$link = $item['link'];
-					if ( empty( $item['title'] ) ) continue;
+					if ( empty( $item['title'] ) || empty( $link['url'] ) ) continue;
 				?>
 					<li class="list-el slide-up">
 						<div class="el-text">
 							<span class="el-label cbo-title-4">
 								<?php echo esc_html( $label . ' ' . str_pad( $index + 1, 2, '0', STR_PAD_LEFT ) ); ?>
 							</span>
-							<?php if ( $link ) : ?>
-								<a class="el-title cbo-title-3 slide-up" href="<?php echo esc_url( $link['url'] ); ?>"<?php echo $link['target'] === '_blank' ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
-									<?php echo esc_html( $item['title'] ); ?>
-								</a>
-							<?php else : ?>
-								<span class="el-title cbo-title-3 slide-up">
-									<?php echo esc_html( $item['title'] ); ?>
-								</span>
+							<a class="el-title cbo-title-3 slide-up" href="<?php echo esc_url( $link['url'] ); ?>"<?php echo $link['target'] === '_blank' ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+								<?php echo esc_html( $item['title'] ); ?>
+							</a>
+							<?php if ( ! empty( $item['accroche'] ) ) : ?>
+								<p class="el-accroche slide-up">
+									<?php echo esc_html( $item['accroche'] ); ?>
+								</p>
 							<?php endif; ?>
 						</div>
-						<?php if ( $link ) : ?>
-							<i class="el-arrow icon icon--arrow-next slide-up" aria-hidden="true"></i>
-						<?php endif; ?>
+						<i class="el-arrow icon icon--arrow-next slide-up" aria-hidden="true"></i>
 					</li>
 				<?php endforeach; ?>
 			</ul>

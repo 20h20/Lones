@@ -36,11 +36,12 @@
                 "class": "",
                 "id": ""
             },
-            "button_label": "Ajouter un parcours",
-            "layout": "block",
-            "collapsed": "field_lns_parcours_list_title",
+            "layout": "table",
+            "pagination": 0,
             "min": 0,
             "max": 0,
+            "collapsed": "field_lns_parcours_list_title",
+            "button_label": "Ajouter un parcours",
             "rows_per_page": 20,
             "sub_fields": [
                 {
@@ -53,7 +54,7 @@
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "50",
+                        "width": "",
                         "class": "",
                         "id": ""
                     },
@@ -66,6 +67,28 @@
                     "parent_repeater": "field_lns_parcours_list"
                 },
                 {
+                    "key": "field_6b10423062ab6",
+                    "label": "Accroche",
+                    "name": "accroche",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "60",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "rows": "",
+                    "placeholder": "",
+                    "new_lines": "",
+                    "parent_repeater": "field_lns_parcours_list"
+                },
+                {
                     "key": "field_lns_parcours_list_link",
                     "label": "Lien",
                     "name": "link",
@@ -75,11 +98,12 @@
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "50",
+                        "width": "",
                         "class": "",
                         "id": ""
                     },
                     "return_format": "array",
+                    "allow_in_bindings": 1,
                     "parent_repeater": "field_lns_parcours_list"
                 }
             ]
@@ -158,5 +182,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1795782505
+    "modified": 1796227999
 }

@@ -37,8 +37,9 @@ $items   = get_field('steps_items');
 				<?php foreach ( $items as $i => $item ) :
 					$questions = array_filter( (array) ( $item['questions'] ?: array() ), function( $q ) { return ! empty( $q['question'] ); } );
 					$picture   = $item['picture'];
+					$anchor    = sanitize_title( $item['anchor'] ?? '' ) ?: 'etape-' . ( $i + 1 );
 				?>
-					<li class="steps-el<?php echo $picture ? '' : ' el--nopicture'; ?>">
+					<li id="<?php echo esc_attr( $anchor ); ?>" class="steps-el<?php echo $picture ? '' : ' el--nopicture'; ?>">
 						<span class="el-number" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
 
 						<div class="el-head">

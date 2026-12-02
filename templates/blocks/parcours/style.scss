@@ -4,7 +4,8 @@
 PARCOURS COMPONENT
 ------------------------------- */
 .cbo-parcours {
-	overflow-x: clip; /* la photo principale va jusqu'au bord de l'écran */
+	overflow-x: clip;
+
 	.parcours-inner {
 		display: flex;
 		flex-direction: column;
@@ -42,6 +43,13 @@ PARCOURS COMPONENT
 					position: absolute;
 					inset: 0;
 				}
+			}
+			.el-accroche {
+				margin: 0.5rem 0 0;
+				max-width: 32rem;
+				font-size: 1rem;
+				line-height: 1.5;
+				opacity: .8;
 			}
 			.el-arrow {
 				flex: none;
