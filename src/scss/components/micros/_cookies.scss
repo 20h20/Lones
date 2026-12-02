@@ -1,0 +1,203 @@
+/* -------------------------------
+COOKIES MICRO COMPONENT (bannière Complianz)
+------------------------------- */
+.cmplz-cookiebanner,
+#cmplz-manage-consent {
+	--cmplz_banner_width: 560px;
+	--cmplz_banner_background_color: #{$colorblue};
+	--cmplz_banner_border_width: 0;
+	--cmplz_banner_border_radius: 24px;
+	--cmplz_banner_margin: 16px;
+	--cmplz_title_font_size: 12px;
+	--cmplz_text_color: #{rgba($colorwhite, .86)};
+	--cmplz_hyperlink_color: #{$colorwhite};
+	--cmplz_text_font_size: 14px;
+	--cmplz_text_line_height: 1.6;
+	--cmplz_link_font_size: 13px;
+	--cmplz_category_body_font_size: 13px;
+	--cmplz_category_header_title_font_size: 15px;
+	--cmplz_category_header_active_font_size: 12px;
+	--cmplz_category_header_always_active_color: #{$colorpink};
+	--cmplz_button_font_size: 15px;
+	--cmplz_button_border_radius: 99rem;
+	--cmplz_button_accept_background_color: #{$colorpink};
+	--cmplz_button_accept_border_color: #{$colorpink};
+	--cmplz_button_accept_text_color: #{$colorblue};
+	--cmplz_button_deny_background_color: transparent;
+	--cmplz_button_deny_border_color: #{$colorwhite};
+	--cmplz_button_deny_text_color: #{$colorwhite};
+	--cmplz_button_settings_background_color: transparent;
+	--cmplz_button_settings_border_color: #{rgba($colorwhite, .35)};
+	--cmplz_button_settings_text_color: #{$colorwhite};
+	--cmplz_slider_active_color: #{$colorpink};
+	--cmplz_slider_inactive_color: #{rgba($colorwhite, .25)};
+	--cmplz_slider_bullet_color: #{$colorwhite};
+}
+
+body .cmplz-cookiebanner {
+	overflow-x: hidden;
+	padding: 28px 24px 24px;
+	grid-gap: 16px;
+	background: $colorblue;
+	box-shadow: 0 24px 60px rgba($colorbluedark, .35);
+	font-family: inherit;
+
+	/* Accent de la charte : accent circonflexe rose en haut à gauche */
+	&:before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 24px;
+		width: 44px;
+		height: 3px;
+		border-radius: 0 0 3px 3px;
+		background: $colorpink;
+	}
+
+	.cmplz-header {
+		grid-template-columns: 1fr auto;
+	}
+	.cmplz-logo {
+		display: none;
+	}
+	.cmplz-title {
+		grid-column-start: 1;
+		justify-self: start;
+		color: $colorpink;
+		font-weight: 700;
+		letter-spacing: .2em;
+		text-transform: uppercase;
+	}
+	.cmplz-close {
+		grid-column-start: 2;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border: 1px solid rgba($colorwhite, .35);
+		border-radius: 50%;
+		color: $colorwhite;
+		transition: background-color .35s $easeout, border-color .35s $easeout;
+
+		svg {
+			width: 14px;
+			height: 14px;
+		}
+		&:hover {
+			border-color: $colorwhite;
+			background: rgba($colorwhite, .1);
+			font-size: 20px;
+		}
+	}
+	.cmplz-divider {
+		display: none;
+	}
+
+	.cmplz-message {
+		margin: 0;
+
+		a {
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+	}
+
+	/* Préférences */
+	.cmplz-categories .cmplz-category {
+		border-radius: 14px;
+		background: rgba($colorwhite, .07);
+
+		&:not(:last-child) {
+			margin-bottom: 8px;
+		}
+		.cmplz-category-header {
+			padding: 14px 16px;
+		}
+		.cmplz-category-title {
+			color: $colorwhite;
+			font-weight: 700;
+		}
+		.cmplz-description {
+			padding: 0 16px 14px;
+			color: rgba($colorwhite, .75);
+		}
+		.cmplz-icon {
+			color: $colorwhite;
+		}
+	}
+
+	/* Boutons */
+	.cmplz-buttons {
+		gap: 10px;
+
+		.cmplz-btn {
+			min-height: 52px;
+			padding: 0 22px;
+			font-family: inherit;
+			font-weight: 500;
+			transition: background-color .35s $easeout, color .35s $easeout, border-color .35s $easeout;
+
+			&:focus-visible {
+				outline: 2px solid $colorpink;
+				outline-offset: 3px;
+			}
+		}
+		.cmplz-btn.cmplz-accept:hover {
+			border-color: $colorwhite;
+			background: $colorwhite;
+			color: $colorblue;
+		}
+		.cmplz-btn.cmplz-deny:hover,
+		.cmplz-btn.cmplz-view-preferences:hover,
+		.cmplz-btn.cmplz-save-preferences:hover {
+			border-color: $colorwhite;
+			background: $colorwhite;
+			color: $colorblue;
+		}
+	}
+
+	/* Liens (politique cookies, confidentialité) */
+	.cmplz-links {
+		.cmplz-link {
+			color: rgba($colorwhite, .7);
+			text-decoration: underline;
+			text-underline-offset: 3px;
+			transition: color .35s $easeout;
+
+			&:hover {
+				color: $colorpink;
+			}
+		}
+	}
+}
+
+/* Onglet « Gérer le consentement » (après un premier choix) */
+body #cmplz-manage-consent .cmplz-manage-consent {
+	border: 0;
+	border-radius: 14px 14px 0 0;
+	background: $colorblue;
+	color: $colorwhite;
+	font-family: inherit;
+	font-weight: 500;
+	box-shadow: 0 -8px 24px rgba($colorbluedark, .2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body .cmplz-cookiebanner * {
+		transition: none !important;
+	}
+}
+
+/* -------------------------------
+SMALL SCREEN
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+	body .cmplz-cookiebanner {
+		padding: 36px 36px 32px;
+
+		&:before {
+			left: 36px;
+		}
+	}
+}
