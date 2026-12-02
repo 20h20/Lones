@@ -1,0 +1,153 @@
+/* -------------------------------
+UPHEADER : bandeau d'information au-dessus du header
+------------------------------- */
+.has-upheader {
+	--upheader-h: 3.5rem;
+	padding-top: var(--upheader-h);
+
+	.cbo-header {
+		top: var(--upheader-h);
+		transition: top .6s $easeout;
+
+		&.header-scroll {
+			top: 0;
+		}
+	}
+}
+
+.cbo-upheader {
+	position: absolute;
+	z-index: 18;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: var(--upheader-h);
+	display: flex;
+	align-items: center;
+	background: $colorbluedark;
+	color: rgba($colorwhite, .86);
+	font-size: 0.75rem;
+	line-height: 1.35;
+
+	.upheader-inner {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		width: 100%;
+	}
+
+	.upheader-tag {
+		display: none;
+	}
+
+	.upheader-text {
+		margin: 0;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.upheader-link {
+		position: relative;
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		background: $colorpink;
+		color: $colorblue;
+		font-weight: 700;
+		transition: background-color .35s $easeout, color .35s $easeout;
+
+		.link-label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
+		}
+		.icon {
+			font-size: 0.625rem;
+			transition: transform .35s $easeout;
+		}
+
+		&:hover,
+		&:focus-visible {
+			background: $colorwhite;
+		}
+		&:focus-visible {
+			outline: 2px solid $colorpink;
+			outline-offset: 3px;
+		}
+	}
+}
+
+/* -------------------------------
+SMALL SCREEN
+------------------------------- */
+@media (min-width: $screen-sm-min) {
+	.has-upheader {
+		--upheader-h: 2.75rem;
+	}
+
+	.cbo-upheader {
+		font-size: 0.8125rem;
+
+		.upheader-tag {
+			display: inline-block;
+			flex: none;
+			padding: 0.3125rem 0.625rem;
+			border: 0.0625rem solid rgba($colorpink, .6);
+			border-radius: 99rem;
+			color: $colorpink;
+			font-size: 0.625rem;
+			line-height: 1;
+			font-weight: 700;
+			letter-spacing: .2em;
+			text-transform: uppercase;
+		}
+		.upheader-text {
+			-webkit-line-clamp: 1;
+		}
+
+		.upheader-link {
+			width: auto;
+			height: auto;
+			border-radius: 0;
+			background: none;
+			color: $colorwhite;
+
+			.link-label {
+				position: static;
+				width: auto;
+				height: auto;
+				overflow: visible;
+				clip: auto;
+				background: linear-gradient($colorpink, $colorpink) left bottom / 100% 1px no-repeat;
+				padding-bottom: 0.125rem;
+				transition: color .35s $easeout;
+			}
+			.icon {
+				color: $colorpink;
+			}
+
+			&:hover,
+			&:focus-visible {
+				background: none;
+
+				.link-label {
+					color: $colorpink;
+				}
+				.icon {
+					transform: translateX(0.25rem);
+				}
+			}
+		}
+	}
+}

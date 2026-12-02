@@ -16,14 +16,18 @@
 		<?php
 			$header_button  = function_exists('get_field') ? get_field('header_button', 'option') : null;
 			$header_tagline = function_exists('get_field') ? get_field('header_tagline', 'option') : '';
+			$upheader_text  = function_exists('get_field') ? trim( (string) get_field('upheader_text', 'option') ) : '';
+			$upheader_link  = function_exists('get_field') ? get_field('upheader_link', 'option') : null;
 		?>
 	</head>
 
-	<body <?php body_class('cbo-main'); ?>>
+	<body <?php body_class( $upheader_text ? 'cbo-main has-upheader' : 'cbo-main' ); ?>>
 
 		<a class="skip-link" href="#main-content">
 			Aller au contenu principal
 		</a>
+
+		<?php get_template_part( 'templates/parts/upheader/template', null, array( 'text' => $upheader_text, 'link' => $upheader_link ) ); ?>
 
 		<header class="cbo-header">
 			<div class="header-inner cbo-container container--nomargin">

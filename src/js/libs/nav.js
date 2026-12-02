@@ -1,7 +1,13 @@
 (function($) {
 	/////////////////// STICKY ///////////////////
-	var SCROLL_TRIGGER = 40; // px de scroll avant le passage en header compact
-	var $header = $('header.cbo-header');
+	var $header   = $('header.cbo-header');
+	var $upheader = $('.cbo-upheader');
+	// Passage en header compact : dès que le bandeau d'information est sorti de l'écran (40 px sans bandeau)
+	var SCROLL_TRIGGER = 40;
+	function updateScrollTrigger() {
+		SCROLL_TRIGGER = $upheader.length ? $upheader.outerHeight() : 40;
+	}
+	updateScrollTrigger();
 	var isCompact = null;
 	var stickyTicking = false;
 
@@ -26,7 +32,10 @@
 		stickyTicking = true;
 		window.requestAnimationFrame(updateSticky);
 	});
-	$(window).on('resize.headerOffset load.headerOffset', updateHeaderOffset);
+	$(window).on('resize.headerOffset load.headerOffset', function() {
+		updateScrollTrigger();
+		updateHeaderOffset();
+	});
 	updateSticky();
 
 	/////////////////// BURGER MENU ///////////////////
