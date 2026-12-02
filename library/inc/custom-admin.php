@@ -36,7 +36,7 @@ defined( 'ABSPATH' ) || exit;
 	add_action( 'wp_before_admin_bar_render', 'wps_admin_bar' );
 
 
-	// Suppresion des sous-items Personnaliser et Compositions
+	// Suppression des sous-items Personnaliser et Compositions
 	function wpc_force_remove_appearance_menus() {
 		global $submenu;
 		

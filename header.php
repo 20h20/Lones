@@ -6,8 +6,8 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
 
 		<?php $theme_uri = esc_url(get_template_directory_uri()); ?>
-		<link rel="preload" href="<?php echo $theme_uri; ?>/library/fonts/RedHatDisplay-var.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-		<link rel="preload" href="<?php echo $theme_uri; ?>/library/fonts/RedHatText-var.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="<?php echo $theme_uri; ?>/library/fonts/RedHatDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="<?php echo $theme_uri; ?>/library/fonts/RedHatDisplay-Light.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 		<link rel="apple-touch-icon" sizes="180x180" href="<?php echo $theme_uri; ?>/library/images/fav/apple-touch-icon.png">
 		<link rel="icon" type="image/png" sizes="32x32" href="<?php echo $theme_uri; ?>/library/images/fav/favicon-32x32.png">
 		<link rel="icon" type="image/png" sizes="16x16" href="<?php echo $theme_uri; ?>/library/images/fav/favicon-16x16.png">

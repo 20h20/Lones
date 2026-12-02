@@ -11,16 +11,13 @@ defined( 'ABSPATH' ) || exit;
 	} );
 
 	/* ****************** */
-	/* Champs ACF en JSON local, rangés par dossier */
-	/* Chaque bloc a son JSON dans son dossier (templates/blocks/contact/contact.json), les réglages du thème
-	   sont dans library/acf/options.json. ACF les charge, et les réécrit quand le groupe est enregistré dans l'admin. */
+	/* Chaque bloc a son JSON dans son dossier, les réglages du thème */
 	add_filter( 'acf/json/load_paths', function( $paths ) {
 		$blocks = glob( get_template_directory() . '/templates/blocks/*', GLOB_ONLYDIR );
 		return array_merge( $paths, (array) $blocks, array( get_template_directory() . '/library/acf' ) );
 	} );
 
-	/* Dossier et nom de fichier d'un groupe d'après son emplacement : celui du bloc (jobs/jobs.json),
-	   ou library/acf pour la page d'options (options.json) et les CPT (offre.json) */
+	/* Dossier et nom de fichier d'un groupe d'après son emplacement */
 	function cbo_acf_json_target( $post ) {
 		foreach ( (array) ( $post['location'] ?? array() ) as $rules ) {
 			foreach ( (array) $rules as $rule ) {

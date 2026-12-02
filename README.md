@@ -25,8 +25,6 @@
 - Pour le staging : se rendre dans Github, onglet Settings puis Secrets and variables > Actions
 - Ajouter un repository secret DEPLOY_KEY_STAGING - Coller la clé privée SSH
 
-## Mise en place du déploiement - Production :
-
 
 
 ## Staging :

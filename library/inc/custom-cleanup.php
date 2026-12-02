@@ -7,10 +7,7 @@ defined( 'ABSPATH' ) || exit;
 	add_filter( 'gallery_style', 'cbo_remove_gallery_style' );
 	add_filter( 'script_loader_tag', 'cbo_add_defer_attribute', 10, 2 );
 
-	/* Descriptions de termes : HTML autorisé, mais filtré comme un contenu d'article
-	   (balises de mise en forme conservées, <script>/attributs on* supprimés) */
 	add_action('init', function() {
-		// Filtre posé par kses_init() pour les rôles sans unfiltered_html
 		if (false !== has_filter('pre_term_description', 'wp_filter_kses')) {
 			remove_filter('pre_term_description', 'wp_filter_kses');
 			add_filter('pre_term_description', 'wp_filter_post_kses');
