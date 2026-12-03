@@ -226,4 +226,55 @@ defined( 'ABSPATH' ) || exit;
 	}
 	add_filter( 'wpseo_schema_webpage', 'cbo_schema_aboutpage', 10, 2 );
 
+	/* ****************** */
+	/* Page avec un bloc FAQ : la page devient aussi une FAQPage, avec ses questions / réponses visibles.
+	   Mêmes questions que l'affichage : toutes (FAQ par catégorie) ou la sélection du bloc (Questions fréquentes). */
+	function cbo_schema_faq_items( $post_id ) {
+		if ( ! function_exists( 'cbo_faq_items' ) || ! function_exists( 'acf_setup_meta' ) ) return array();
+
+		$items = array();
+		foreach ( parse_blocks( get_post_field( 'post_content', $post_id ) ) as $block ) {
+			if ( $block['blockName'] === 'acf/faqlist' ) {
+				foreach ( cbo_faq_by_category() as $group ) {
+					$items = array_merge( $items, $group['items'] );
+				}
+			} elseif ( $block['blockName'] === 'acf/faqselection' ) {
+				$block_id = $block['attrs']['id'] ?? 'cbo-schema-faqselection';
+				acf_setup_meta( $block['attrs']['data'] ?? array(), $block_id, true );
+				$items = array_merge( $items, cbo_faq_selection( get_field( 'faqselection_mode' ), get_field( 'faqselection_items' ), 5 ) );
+				acf_reset_meta( $block_id );
+			}
+		}
+
+		// Une question présente dans deux blocs n'est déclarée qu'une fois
+		$unique = array();
+		foreach ( $items as $item ) $unique[ $item['id'] ] = $item;
+		return array_values( $unique );
+	}
+
+	function cbo_schema_faqpage( $data, $context ) {
+		if ( ! is_singular() ) return $data;
+
+		$items = cbo_schema_faq_items( get_queried_object_id() );
+		if ( ! $items ) return $data;
+
+		$types = (array) ( $data['@type'] ?? 'WebPage' );
+		if ( ! in_array( 'FAQPage', $types, true ) ) $types[] = 'FAQPage';
+		$data['@type'] = $types;
+
+		$data['mainEntity'] = array_map( function( $item ) {
+			return array(
+				'@type'          => 'Question',
+				'name'           => wp_strip_all_tags( $item['question'] ),
+				'acceptedAnswer' => array(
+					'@type' => 'Answer',
+					'text'  => trim( wp_kses( $item['answer'], array( 'p' => array(), 'br' => array(), 'strong' => array(), 'b' => array(), 'em' => array(), 'i' => array(), 'ul' => array(), 'ol' => array(), 'li' => array(), 'a' => array( 'href' => array() ) ) ) ),
+				),
+			);
+		}, $items );
+
+		return $data;
+	}
+	add_filter( 'wpseo_schema_webpage', 'cbo_schema_faqpage', 10, 2 );
+
 ?>

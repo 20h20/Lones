@@ -1,0 +1,84 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+ACCORDION PART
+------------------------------- */
+.cbo-accordion {
+	border-top: 0.0625rem solid rgba($colorblue, .2);
+
+	.accordion-el {
+		border-bottom: 0.0625rem solid rgba($colorblue, .2);
+	}
+
+	.el-heading {
+		margin: 0;
+
+		.el-question {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			text-align: left;
+			gap: 1.5rem;
+			color: $colorblue;
+			width: 100%;
+			padding: 1.25rem 0;
+			cursor: pointer;
+			transition: color .35s $easeout;
+
+			.icon--cross {
+				flex: none;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 2.5rem;
+				height: 2.5rem;
+				border: 0.0625rem solid rgba($colorblue, .25);
+				border-radius: 99rem;
+				background: transparent;
+				font-size: 0.75rem;
+				transition: transform .5s $easeout, background-color .4s $easeout, border-color .4s $easeout, color .4s $easeout;
+			}
+
+			&:hover {
+				color: $colorpink;
+
+				.icon--cross {
+					background: $colorblue;
+					transform: rotate(45deg);
+					color: $colorwhite;
+				}
+			}
+		}
+	}
+
+	.is-open .el-question .icon--cross {
+		background: $colorblue;
+		transform: rotate(45deg);
+		color: $colorwhite;
+	}
+
+	.answer-content {
+		padding: 0 0 1.75rem 0;
+		color: rgba($colorblue, .75);
+	}
+
+	&.is-ready {
+		.el-answer {
+			display: none;
+		}
+		.is-open .el-answer {
+			display: block;
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-accordion {
+		.answer-content {
+			padding: 0 4.25rem 2.25rem 0;
+		}
+	}
+}

@@ -1,0 +1,110 @@
+@import "../../../src/scss/partials/variables";
+
+/* -------------------------------
+FAQ SELECTION COMPONENT
+------------------------------- */
+.cbo-faqselection {
+	.faqselection-box {
+		position: relative;
+		overflow: clip;
+		padding: 3.5rem 1.5rem 3rem;
+		background: $colorblue;
+		color: $colorwhite;
+	}
+
+	.faqselection-wave {
+		position: absolute;
+		right: -6.875rem;
+		bottom: -9.375rem;
+		width: 20rem;
+		height: 22.6875rem;
+		fill: $colorbluemedium;
+		pointer-events: none;
+		clip-path: inset(0 100% 0 0);
+		transition: clip-path 1.6s $easeout .35s;
+
+		g {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	.faqselection-box.anim-scroll .faqselection-wave {
+		clip-path: inset(0 0 0 0);
+	}
+
+	.faqselection-head {
+		.head-text {
+			margin: 1.5rem 0 0;
+		}
+		.head-button {
+			margin-top: 2rem;
+		}
+	}
+
+	.faqselection-list {
+		margin-top: 2.5rem;
+
+		.cbo-accordion {
+			.accordion-el {
+				border-bottom: 0.0625rem solid rgba($colorwhite,.2);
+			}
+			.el-heading {
+				.el-question{
+					color: $colorwhite;
+
+					.icon--cross {
+						border-color: rgba($colorwhite, .25);
+					}
+				}
+			}
+			.answer-content{
+				color: $colorwhite;
+			}
+		}
+	}
+}
+
+/* -------------------------------
+MEDIUM SCREEN
+------------------------------- */
+@media (min-width: $screen-md-min) {
+	.cbo-faqselection {
+		.faqselection-box {
+			display: flex;
+			justify-content: space-between;
+			gap: 0 3.75rem;
+
+			.faqselection-head{
+				width: 45%;
+			}
+			.faqselection-list {
+				margin-top: 0;
+				width: 55%;
+			}
+		}
+		.faqselection-wave {
+			right: auto;
+			left: -10.625rem;
+			bottom: -14.375rem;
+			width: 33.75rem;
+			height: 38.25rem;
+		}
+	}
+}
+
+/* -------------------------------
+LARGE SCREEN
+------------------------------- */
+@media (min-width: $screen-lg-min) {
+	.cbo-faqselection {
+		.faqselection-box {
+			padding: 5rem 3.125rem;
+		}
+		.faqselection-wave {
+			left: -12.5rem;
+			bottom: -17.5rem;
+			width: 42.5rem;
+			height: 48.1875rem;
+		}
+	}
+}

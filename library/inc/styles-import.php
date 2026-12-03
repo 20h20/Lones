@@ -100,8 +100,17 @@ function cbo_scripts_and_styles() {
 		cbo_enqueue_component( 'parts', $part_name );
 	}
 
+	/* Parts utilisées par certains blocs : leur CSS est chargé dès le <head> (sinon get_part() l'imprimerait en footer) */
+	$block_parts = array(
+		'faqlist'      => array( 'accordion' ),
+		'faqselection' => array( 'accordion' ),
+	);
+
 	foreach ( $GLOBALS['cbo_used_blocks'] as $block_name ) {
 		cbo_enqueue_component( 'blocks', $block_name );
+		foreach ( $block_parts[ $block_name ] ?? array() as $part_name ) {
+			cbo_enqueue_component( 'parts', $part_name );
+		}
 	}
 }
 

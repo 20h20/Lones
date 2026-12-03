@@ -7,6 +7,8 @@ defined( 'ABSPATH' ) || exit;
 		require_once( 'library/inc/custom-admin.php' );
 		require_once( 'library/inc/styles-import.php' );
 		require_once( 'library/inc/custom-post/cpt-offre.php' );
+		require_once( 'library/inc/custom-post/cpt-faq.php' );
+		require_once( 'library/inc/faq.php' );
 		require_once( 'library/inc/acf.php' );
 		require_once( 'library/inc/cookies.php' );
 		require_once( 'library/inc/schema.php' );
