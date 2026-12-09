@@ -1,5 +1,5 @@
 /* -------------------------------
-UPHEADER : bandeau d'information au-dessus du header
+UPHEADER
 ------------------------------- */
 .has-upheader {
 	--upheader-h: 3.5rem;
@@ -11,13 +11,20 @@ UPHEADER : bandeau d'information au-dessus du header
 
 		&.header-scroll {
 			top: 0;
+
+			.cbo-nav{
+				padding-top: 150px;
+			}
 		}
+	}
+	.cbo-nav{
+		padding-top: 200px;
 	}
 }
 
 .cbo-upheader {
 	position: absolute;
-	z-index: 18;
+	z-index: 88;
 	top: 0;
 	left: 0;
 	width: 100%;
