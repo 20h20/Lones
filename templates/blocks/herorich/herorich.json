@@ -79,6 +79,30 @@
             "allow_in_bindings": 0
         },
         {
+            "key": "field_6b2a1c4e0a1f1",
+            "label": "Média",
+            "name": "herorich_media",
+            "aria-label": "",
+            "type": "button_group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "image": "Image",
+                "video": "Vidéo"
+            },
+            "default_value": "image",
+            "return_format": "value",
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "layout": "horizontal"
+        },
+        {
             "key": "field_6afee9a91de04",
             "label": "Image",
             "name": "herorich_picture",
@@ -86,7 +110,15 @@
             "type": "image",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6b2a1c4e0a1f1",
+                        "operator": "!=",
+                        "value": "video"
+                    }
+                ]
+            ],
             "wrapper": {
                 "width": "",
                 "class": "",
@@ -103,6 +135,35 @@
             "mime_types": "",
             "allow_in_bindings": 0,
             "preview_size": "thumbnail"
+        },
+        {
+            "key": "field_6b2a1c4e0a1f2",
+            "label": "Vidéo",
+            "name": "herorich_video",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "Vidéo d'ambiance lue en boucle, sans son. Format MP4, idéalement moins de 5 Mo.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6b2a1c4e0a1f1",
+                        "operator": "==",
+                        "value": "video"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_size": "",
+            "max_size": "",
+            "mime_types": "mp4,webm",
+            "allow_in_bindings": 0
         }
     ],
     "location": [
@@ -126,5 +187,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1795784992
+    "modified": 1796746154
 }

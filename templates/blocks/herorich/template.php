@@ -6,6 +6,7 @@ $text    = $args['text']    ?? ( get_field('herorich_content') ?: get_field('her
 $button  = $args['button']  ?? get_field('herorich_button');
 $button2 = $args['button2'] ?? get_field('herorich_button2');
 $picture = $args['picture'] ?? get_field('herorich_picture');
+$video   = ( get_field('herorich_media') === 'video' ) ? get_field('herorich_video') : null;
 $uptitle = $args['uptitle'] ?? '';
 $meta    = array_filter( $args['meta'] ?? array(), function( $item ) { return ! empty( $item['label'] ); } );
 $has_breadcrumb = ! is_front_page();
@@ -16,7 +17,11 @@ if ( $has_breadcrumb ) $classes[] = 'herorich--breadcrumb';
 ?>
 
 <section class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>">
-	<?php if ( $picture ) : ?>
+	<?php if ( $video ) : ?>
+		<div class="herorich-picture cbo-picture-cover">
+			<video src="<?php echo esc_url( $video['url'] ); ?>" autoplay muted loop playsinline aria-hidden="true"></video>
+		</div>
+	<?php elseif ( $picture ) : ?>
 		<div class="herorich-picture cbo-picture-cover">
 			<img
 				src="<?php echo esc_url( $picture['sizes']['xlarge'] ?? $picture['url'] ); ?>"

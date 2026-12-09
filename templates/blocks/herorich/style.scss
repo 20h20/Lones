@@ -16,7 +16,8 @@ HERO RICH COMPONENT
 		z-index: -1;
 		overflow: hidden;
 
-		img {
+		img,
+		video {
 			filter: grayscale(.55) contrast(1.05);
 		}
 		&:before,
