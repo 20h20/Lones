@@ -72,6 +72,8 @@ BLOC SLIDER COMPONENT
 	}
 
 	.blocslider-list {
+		position: relative;
+		z-index: 2;
 		display: flex;
 		gap: 1.25rem;
 		margin-top: 2.5rem;

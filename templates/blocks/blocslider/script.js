@@ -6,24 +6,28 @@
 		var dots  = Array.prototype.slice.call(root.querySelectorAll('[data-dot]'));
 		var current = 0;
 
-		// Le snap se cale sur le padding gauche de la piste (qui l'étend jusqu'au bord de l'écran)
-		function alignSnap() {
-			track.style.scrollPaddingLeft = window.getComputedStyle(track).paddingLeft;
-		}
-		alignSnap();
-		window.addEventListener('resize', alignSnap);
-
 		function step() {
 			return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
 		}
-		function go(index) {
+		function go(index, behavior) {
 			index = Math.max(0, Math.min(cards.length - 1, index));
-			track.scrollTo({ left: index * step(), behavior: 'smooth' });
+			track.scrollTo({ left: index * step(), behavior: behavior || 'smooth' });
 		}
 		function sync() {
-			current = Math.round(track.scrollLeft / step());
+			var atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+			current = atEnd ? cards.length - 1 : Math.round(track.scrollLeft / step());
 			dots.forEach(function(dot, k) { dot.setAttribute('aria-selected', k === current ? 'true' : 'false'); });
 		}
+
+		// Le snap se cale sur le padding gauche de la piste, puis on replace la piste sur la carte active
+		function align() {
+			track.style.scrollPaddingLeft = window.getComputedStyle(track).paddingLeft;
+			go(current, 'instant');
+			sync();
+		}
+		align();
+		window.addEventListener('load', align);
+		window.addEventListener('resize', align);
 
 		var prev = root.querySelector('[data-prev]');
 		var next = root.querySelector('[data-next]');
