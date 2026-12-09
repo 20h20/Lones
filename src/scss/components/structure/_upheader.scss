@@ -101,6 +101,10 @@ SMALL SCREEN
 @media (min-width: $screen-sm-min) {
 	.has-upheader {
 		--upheader-h: 2.75rem;
+
+		.cbo-nav {
+			padding-top: 0;
+		}
 	}
 
 	.cbo-upheader {
